@@ -117,13 +117,14 @@ Gray is the workhorse. Brand is used intentionally and sparingly to preserve its
 
 **Semantic tokens** are named by role (`--semantic-color-surface-brand-terrace`, `--semantic-color-text-on-ground-base`). They encode the design decision.
 
-| Use case                           | Token type   | Example                                       |
-| ---------------------------------- | ------------ | --------------------------------------------- |
-| SVG illustrations, isotypes, icons | Primitive    | `--color-brand-500`                           |
-| Component backgrounds              | **Semantic** | `--semantic-color-surface-brand-terrace`      |
-| Text on surfaces                   | **Semantic** | `--semantic-color-text-on-brand-terrace-base` |
-| Borders and dividers               | **Semantic** | `--semantic-color-border-around-ground`       |
-| Shadows                            | **Semantic** | `--drop-shadow-under-brand-summit`            |
+| Use case                    | Token type   | Example                                       |
+| --------------------------- | ------------ | --------------------------------------------- |
+| SVG illustrations, isotypes | Primitive    | `--color-brand-500`                           |
+| Icons on surfaces           | **Semantic** | `--semantic-color-icon-on-brand-terrace-base` |
+| Component backgrounds       | **Semantic** | `--semantic-color-surface-brand-terrace`      |
+| Text on surfaces            | **Semantic** | `--semantic-color-text-on-brand-terrace-base` |
+| Borders and dividers        | **Semantic** | `--semantic-color-border-around-ground`       |
+| Shadows                     | **Semantic** | `--drop-shadow-under-brand-summit`            |
 
 > **Rule:** If you find yourself picking a primitive for a UI element, stop and find the semantic token. Primitives are not responsive to dark mode; semantic tokens are. An SVG that must use primitives follows the theme by pairing both tones in `light-dark()`, as `gv-isotype` does — see [Dark Theme](#dark-theme--the-grove-at-night).
 
@@ -256,7 +257,7 @@ The depth axis (Ground → Terrace → Path → Summit) maps to perceived visual
 
 **Aurora is a transient surface, not a resting container.** It is the hover and press state of Summit controls, and it can also paint a highlight: a section that is briefly emphasised on top of the surface it rests on. Summit-level interactive elements (buttons, chips, links) use it through `:hover` or `:active`. A highlight section may hold content, such as a `gv-title` with `surface="brand-aurora"`, but it never becomes a nesting parent for further depths.
 
-Aurora has no `emphasis` text role, no focus ring and no drop shadow. A control focused over an aurora highlight keeps the ring of the resting surface underneath it.
+Aurora has no `emphasis` text or icon role, no focus ring, no selection colour and no drop shadow. A control focused over an aurora highlight keeps the ring of the resting surface underneath it.
 
 ```css
 .button-primary {
@@ -314,9 +315,9 @@ There are six tracks:
 | ----------- | ------------ | ------------ | ------------------------------------------------------------- |
 | **Ground**  | `base/light` | `base/night` | The base surface. Where everything begins.                    |
 | **Terrace** | `100`        | `900`        | Containers, cards, sections.                                  |
-| **Path**    | `200`        | `800`        | Elements inside containers. _Brand and Gray only._            |
-| **Summit**  | `500`        | `600`        | The most prominent depth. High-priority interactive elements. |
-| **Aurora**  | `700`        | `500`        | Hover state for Summit. Not a container.                      |
+| **Path**    | `200`        | `700`        | Elements inside containers. _Brand and Gray only._            |
+| **Summit**  | `500`        | `500`        | The most prominent depth. High-priority interactive elements. |
+| **Aurora**  | `700`        | `600`        | Hover state for Summit. Not a container.                      |
 
 ### Track Definitions (Light Mode)
 
@@ -509,6 +510,17 @@ text-on/{track}/{depth}/{role}
 - `text-on/ground/base` — Body text on ground
 - `text-on/brand/terrace/emphasis` — Heading on brand terrace
 - `text-on/gray/summit/base` — Label on gray summit
+
+### Icon-on
+
+Icons have their own colour tokens, one for every text role on every surface:
+
+```
+icon-on/ground/{role}
+icon-on/{track}/{depth}/{role}
+```
+
+The roles and their availability by depth are the same as for text, and each `icon-on` token has the same value as its `text-on` twin in both themes. In Figma they are scoped to shape fills. In code, `gv-icon` inherits `color` from its parent, so an icon set beside text already matches it; use the `icon-on` token for an icon that has no text colour to inherit.
 
 ---
 
@@ -850,7 +862,7 @@ Two grid types: **system** (applications) and **landing** (marketing pages).
 
 ## Shadows
 
-Shadows come in three depths, each using two layers for a softer, more natural appearance. Shadows use the track's own color family for cohesive integration.
+Shadows come in two depths, each using two layers for a softer, more natural appearance. Shadows use the track's own color family for cohesive integration. They are drawn by day only: in the dark theme every shadow is transparent (see [Dark Theme](#dark-theme--the-grove-at-night)).
 
 ### Design Intent
 
@@ -860,30 +872,32 @@ Only use shadows on **Terrace and Summit** surfaces. Ground-level elements don't
 
 ### When to Use Each Depth
 
-| Depth       | CSS class                     | Visual weight   | Use for                                       |
-| ----------- | ----------------------------- | --------------- | --------------------------------------------- |
-| **Summit**  | `drop-shadow-{track}-summit`  | Tight, balanced | Cards, panels, buttons, form inputs           |
-| **Terrace** | `drop-shadow-{track}-terrace` | Wide, airy      | Modals, sheets, floating containers, popovers |
+| Depth       | CSS class                           | Visual weight   | Use for                                       |
+| ----------- | ----------------------------------- | --------------- | --------------------------------------------- |
+| **Summit**  | `drop-shadow-under-{track}-summit`  | Tight, balanced | Cards, panels, buttons, form inputs           |
+| **Terrace** | `drop-shadow-under-{track}-terrace` | Wide, airy      | Modals, sheets, floating containers, popovers |
 
 Available tracks: `brand`, `accent`, `gray`, `information`, `danger`, `success`
 
 ### Rules
 
 - **Don't combine shadows with heavy borders** on the same element — choose one signal of elevation, not both.
-- **Match the shadow track to the surface track** — a brand Summit button uses `drop-shadow-brand-*`, not `drop-shadow-gray-*`.
+- **Match the shadow track to the surface track** — a brand Summit button uses `drop-shadow-under-brand-*`, not `drop-shadow-under-gray-*`.
 - **Don't shadow Ground elements** — a flat page background doesn't need a shadow.
 
 ### Usage (CSS class)
 
+The classes come from `grove.css`; each one sets `box-shadow` to the token of the same name (`--drop-shadow-under-{track}-{depth}`).
+
 ```html
 <!-- Card on a surface -->
-<div class="drop-shadow-gray-summit">...</div>
+<div class="drop-shadow-under-gray-summit">...</div>
 
 <!-- Modal -->
-<div class="drop-shadow-gray-terrace">...</div>
+<div class="drop-shadow-under-gray-terrace">...</div>
 
 <!-- Brand button -->
-<button class="drop-shadow-brand-summit">...</button>
+<button class="drop-shadow-under-brand-summit">...</button>
 ```
 
 ### Cross-references
@@ -891,16 +905,16 @@ Available tracks: `brand`, `accent`, `gray`, `information`, `danger`, `success`
 - **→ Elevation** — which depths are valid containers for shadows
 - **→ Borders & Dividers** — don't use thick borders with shadows on the same element
 
-### Shadow structure (Brand, light mode)
+### Shadow structure (light mode)
 
-| Depth   | Layer | Offset X/Y  | Blur | Spread | Opacity |
-| ------- | ----- | ----------- | ---- | ------ | ------- |
-| Summit  | 1     | 4px / 4px   | 16px | 2px    | 4%      |
-| Summit  | 2     | 1px / 1px   | 4px  | 1px    | 12%     |
-| Terrace | 1     | 16px / 16px | 32px | 4px    | 4%      |
-| Terrace | 2     | 4px / 4px   | 16px | 2px    | 8%      |
+| Depth   | Layer | Offset X/Y  | Blur | Spread | Colour               |
+| ------- | ----- | ----------- | ---- | ------ | -------------------- |
+| Summit  | 1     | 8px / 8px   | 16px | 4px    | `{track}/500` at 8%  |
+| Summit  | 2     | 2px / 2px   | 8px  | 2px    | `{track}/700` at 24% |
+| Terrace | 1     | 16px / 16px | 32px | 4px    | `{track}/500` at 4%  |
+| Terrace | 2     | 4px / 4px   | 16px | 2px    | `{track}/700` at 8%  |
 
-All other tracks follow the same structure with their own hue. At night, shadows become a moonlit rim — see [Dark Theme](#dark-theme--the-grove-at-night).
+Every track uses the same structure with its own hue. At night the same tokens are transparent — see [Shadows at night](#shadows-at-night).
 
 ---
 
@@ -908,18 +922,18 @@ All other tracks follow the same structure with their own hue. At night, shadows
 
 ### Collection Overview
 
-| Collection       | Modes                         | Description                                 |
-| ---------------- | ----------------------------- | ------------------------------------------- |
-| `color`          | Value                         | Primitive color palette                     |
-| `semantic-color` | Light, Dark                   | Surface, text-on, border-around, divider-on |
-| `typography`     | Digital, Print                | Font size, line height, letter spacing      |
-| `font-family`    | —                             | Typeface definitions                        |
-| `font-weight`    | Value                         | Weight names                                |
-| `soft-grid`      | —                             | Spacing scale                               |
-| `grid`           | Base, Tablet, Laptop, Desktop | Layout grid                                 |
-| `border-radius`  | —                             | Corner radius scale                         |
-| `border-width`   | —                             | Stroke width scale                          |
-| `shadow`         | Light, Dark                   | Drop shadows and focus rings                |
+| Collection       | Modes                         | Description                                                            |
+| ---------------- | ----------------------------- | ---------------------------------------------------------------------- |
+| `color`          | Value                         | Primitive color palette                                                |
+| `semantic-color` | Light, Dark                   | Surface, text-on, icon-on, border-around, divider-on, selected-text-on |
+| `typography`     | Digital, Print                | Font size, line height, letter spacing                                 |
+| `font-family`    | —                             | Typeface definitions                                                   |
+| `font-weight`    | Value                         | Weight names                                                           |
+| `soft-grid`      | —                             | Spacing scale                                                          |
+| `grid`           | Base, Tablet, Laptop, Desktop | Layout grid                                                            |
+| `border-radius`  | —                             | Corner radius scale                                                    |
+| `border-width`   | —                             | Stroke width scale                                                     |
+| `effects`        | Light, Dark                   | Drop shadows (`drop-shadow-under`) and focus rings (`ring-on`)         |
 
 ### Naming Convention
 
@@ -933,7 +947,8 @@ All other tracks follow the same structure with their own hue. At night, shadows
 - `surface/brand/terrace` → Semantic surface
 - `text-on/brand/terrace/base` → Text on surface
 - `typography/font-size/base` → 16px
-- `shadow/brand/terrace/layer-1/blur` → Shadow property
+- `icon-on/brand/terrace/base` → Icon on surface
+- `drop-shadow-under/brand/terrace/layer-1/blur` → Shadow property
 
 ### File Structure
 
@@ -946,10 +961,12 @@ src/lib/tokens/{group}/{collection}.{mode}.tokens.json
 - `palette/color.tokens.json`
 - `palette/semantic-color.light.tokens.json`
 - `palette/semantic-color.dark.tokens.json`
+- `effects/drop-shadow-under.dark.tokens.json`
+- `effects/ring-on.light.tokens.json`
 - `text/font-size.digital.tokens.json`
 - `spacing/grid.tablet.tokens.json`
 
-`main.resolver.json` combines them through two modifiers — `theme` (light, dark) and `breakpoint` — and Terrazzo compiles the result into `tokens.css` (`pnpm build-tokens`). Never edit `tokens.css` by hand.
+`main.resolver.json` combines them through three modifiers — `theme` (light, dark), `breakpoint` (mobile, tablet, laptop, desktop) and `media` (digital, print) — and Terrazzo compiles the result into `tokens.css` (`pnpm build-tokens`). Never edit `tokens.css` by hand.
 
 ---
 
@@ -1047,11 +1064,11 @@ At night the grove keeps its shape: the same tracks, depths, text roles and comp
 ### Principles
 
 1. **Match each role's contrast, not its step number.** Mirroring `100` ↔ `900` doesn't work. The lightness ramp is asymmetric, and light text on a dark surface needs a bigger lightness gap for the same perceived contrast. Steps `300`–`400` carry text in neither theme.
-2. **Depth rises toward the light.** The further a surface sits from Ground, the more prominent it is. By day that is darker; at night it is lighter — on the brand track, Ground L 0.16 → Terrace 0.28 → Path 0.33 → Summit 0.43 → Aurora 0.48. Aurora still means hover and press, so at night a touched surface brightens.
+2. **Depth rises toward the light.** The further a surface sits from Ground, the more prominent it is. By day that is darker; at night it is lighter — on the brand track, Ground L 0.16 → Terrace 0.28 → Path 0.38 → Summit 0.48. Each layer stays clearly lighter than the one below it: about 1.35:1 to 1.5:1 per step on the brand track, in line with the 1.3:1 to 1.4:1 between Ground, Terrace and Path by day. Aurora (L 0.43) sits one step under Summit, so hover and press deepen a Summit control in both themes.
 3. **Body text sits near APCA Lc 90 on every surface.** Chalk (`gray/50`) on Nightwood; Parchment (`base/light`) on the mid-tone Summit and Aurora solids. Parchment on Nightwood would reach Lc 103 and glare.
 4. **One solid-text rule for both themes.** On Summit and Aurora, base is `base/light` and subtle is `{track}/50`, by day and at night.
 5. **Tint the darks.** Nightwood is a green-tinted near-black, never pure black, so the night keeps its woodland colour.
-6. **A moonlit rim instead of a cast shadow.** Shadows barely read on a dark ground. At night a raised surface gets a 1px rim in its own colour, one step lighter, plus a soft same-hue glow (Summit) or a deep, soft shadow (floating Terrace).
+6. **No shadows at night.** A cast shadow barely reads on a dark ground, so every drop shadow is transparent in the dark theme. The surface fills alone carry depth, which is why each layer has to stay visibly distinct from the one below it.
 7. **Hue identity is kept.** Every family keeps its hue; only lightness moves.
 
 ### Mapping
@@ -1061,31 +1078,28 @@ At night the grove keeps its shape: the same tracks, depths, text roles and comp
 | Role                                                            | Light                                                     | Dark                                                      |
 | --------------------------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------- |
 | `surface/ground`                                                | `base/light` (Parchment)                                  | `base/night` (Nightwood)                                  |
-| `surface/X/{terrace, path, summit, aurora}`                     | `100` / `200` / `500` / `700`                             | `900` / `800` / `600` / `500`                             |
-| `text-on/ground/{base, subtle, emphasis}`                       | `base/dark` / `gray/700` / `brand/500`                    | `gray/50` / `gray/100` / `brand/100`                      |
+| `surface/X/{terrace, path, summit, aurora}`                     | `100` / `200` / `500` / `700`                             | `900` / `700` / `500` / `600`                             |
+| `text-on/ground/{base, subtle, emphasis}`                       | `base/dark` / `gray/700` / `brand/500`                    | `gray/50` / `gray/200` / `brand/100`                      |
 | `text-on/ground/{unvisited-link, visited-link}`                 | `accent/500` / `information/500`                          | `accent/100` / `information/100`                          |
 | `text-on/X/{terrace, path}/{base, subtle}`                      | `X/950` / `X/800` (Path: `X/900`)                         | `X/50` / `X/100`                                          |
 | `text-on/X/terrace/emphasis`                                    | `base/dark`                                               | `base/light`                                              |
 | `text-on/X/{terrace, path}/{unvisited-link, visited-link}` ¹    | `accent/800` / `information/800` (Path: `900`–`950`)      | `accent/100` / `information/100`                          |
 | ★ `text-on/X/{summit, aurora}/{base, subtle}`                   | `base/light` / `X/50` (was `X/50` / `X/100`)              | `base/light` / `X/50`                                     |
-| `border-around/{ground, X/terrace, X/path, X/summit, X/aurora}` | `gray/100` / `200` / `300` / `700` / `900`                | `gray/900` / `700` / `600` / `400` / `300`                |
-| `divider-on/{ground, X/terrace, X/path, X/summit, X/aurora}`    | `gray/200` / `300` / `400` / `50` / `100`                 | `gray/700` / `600` / `500` / `100` / `50`                 |
-| `selected-text-on/{ground, X/terrace, X/summit, X/aurora}` ²    | `accent/100` / `accent/500` / `accent/100` / `accent/100` | `accent/800` / `accent/700` / `accent/800` / `accent/800` |
-| `ring-on` colour — Ground, Terrace, Path / Summit ²             | `accent/500` / `accent/100`                               | `accent/300` / `accent/100`                               |
+| `icon-on/…/{role}`                                              | the matching `text-on` value                              | the matching `text-on` value                              |
+| `border-around/{ground, X/terrace, X/path, X/summit, X/aurora}` | `gray/100` / `200` / `300` / `700` / `900`                | `gray/900` / `700` / `500` / `400` / `300`                |
+| `divider-on/{ground, X/terrace, X/path, X/summit, X/aurora}`    | `gray/200` / `300` / `400` / `50` / `100`                 | `gray/700` / `600` / `400` / `50` / `100`                 |
+| `selected-text-on/{ground, X/terrace, X/path, X/summit}` ² ³    | `accent/100` / `accent/500` / `accent/100` / `accent/100` | `accent/800` / `accent/700` / `accent/700` / `accent/800` |
+| `ring-on` colour — Ground and Terrace / Path / Summit ²         | `accent/500` / `accent/500` / `accent/100`                | `accent/300` / `accent/200` / `accent/100`                |
 
 ¹ Where a track is itself a link colour, that link borrows brand instead: the accent track's unvisited link and the information track's visited link (`brand/800` by day, `brand/100` at night).
 ² The accent track uses `brand` in place of `accent`.
+³ Path exists on the Brand and Gray tracks only. Aurora has no selection colour.
 
 #### Shadows at night
 
-| Depth   | Layer      | Offset X/Y | Blur | Spread | Colour               |
-| ------- | ---------- | ---------- | ---- | ------ | -------------------- |
-| Summit  | 1 — rim    | 0 / 0      | 0    | 1px    | `{track}/500` at 60% |
-| Summit  | 2 — glow   | 0 / 0      | 16px | 0      | `{track}/500` at 25% |
-| Terrace | 1 — rim    | 0 / 0      | 0    | 1px    | `{track}/800` at 80% |
-| Terrace | 2 — shadow | 0 / 16px   | 32px | 4px    | `base/dark` at 60%   |
+There are none. Every `drop-shadow-under-*` token still exists in the dark theme with its two layers, but both colours are at 0% opacity, so nothing is drawn. A component keeps one `box-shadow` declaration for both themes and never needs a dark-mode override.
 
-The same two-layer tokens, so hover-lift and pressed-drop behave exactly as they do by day.
+Focus rings are not shadows in this sense: every `ring-on-*` token stays fully visible at night.
 
 ### Contrast
 
@@ -1121,14 +1135,14 @@ Illustrations and isotypes may use primitives (see [When to Use Primitives vs Se
 
 The night keeps Grove's woodland story, told through the druid's grove of D&D lore:
 
-| Token                                                     | Reads as                                                                                     |
-| --------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| **Nightwood** (`base/night`)                              | The druid's grove after dusk — dark, but still green; never the void.                        |
-| **Chalk and Parchment**                                   | Moonlight: soft enough to read by, never glaring.                                            |
-| **Orchid focus ring** (`accent/300`)                      | _Faerie Fire_, the druid spell that outlines what it touches in blue, green or violet light. |
-| **Lilac and Sky links** (`accent/100`, `information/100`) | Faerie light: violet for the path not yet walked, blue-white for the path already taken.     |
-| **Aurora hover** (`{track}/500`)                          | Grove Grass waking under your hand — at night, a touched surface brightens.                  |
-| **Selection**                                             | A violet haze over the chosen words.                                                         |
+| Token                                                                   | Reads as                                                                                     |
+| ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| **Nightwood** (`base/night`)                                            | The druid's grove after dusk — dark, but still green; never the void.                        |
+| **Chalk and Parchment**                                                 | Moonlight: soft enough to read by, never glaring.                                            |
+| **Orchid focus ring** (`accent/300`; Wisteria, `accent/200`, on a Path) | _Faerie Fire_, the druid spell that outlines what it touches in blue, green or violet light. |
+| **Lilac and Sky links** (`accent/100`, `information/100`)               | Faerie light: violet for the path not yet walked, blue-white for the path already taken.     |
+| **Aurora hover** (`{track}/600`)                                        | Grove Grass settling under your hand — a touched Summit dims one step, at night as by day.   |
+| **Selection**                                                           | A violet haze over the chosen words.                                                         |
 
 ---
 
@@ -1160,7 +1174,7 @@ Every focusable Grove control draws the focus ring of the **surface it sits on**
 
 - **Declaring a surface.** Paint a section with a `.gv-surface-{surface}` class from `grove.css` (background, text and ring together), or set `--gv-focus-ring: var(--ring-on-…)` next to your own background. Surface names follow the `GroveSurface` type in token spelling. The property inherits into every Grove control inside, nested components included, and the innermost declaration wins.
 - **Defaults.** With no declaration, controls use the Ground ring; `gv-menu-item` uses the Brand Terrace ring its parent paints. A `[data-theme]` island starts again from its own Ground ring.
-- **Aurora.** Aurora is a transient highlight, so its classes don't declare a ring. Over an aurora section a control keeps the resting surface's ring. The terrace and path rings fall below 3:1 against their track's aurora fill (recorded, not gated, in `contrast.test.ts`).
+- **Aurora.** Aurora is a transient highlight, so its classes don't declare a ring. Over an aurora section a control keeps the resting surface's ring. By day the terrace and path rings fall below 3:1 against their track's aurora fill; at night the terrace rings still do, except on the accent track (recorded, not gated, in `contrast.test.ts`).
 - **Drop shadows.** Controls with a drop shadow keep it: the ring is drawn over it.
 - **Forced colours.** The ring is a box-shadow, which forced colours remove; a transparent outline in the same rule then shows in the system colour.
 - **Never suppress it.** No component sets `outline: none`, and a test enforces it. Custom components can adopt the `focusRing` fragment and the `gv-focusable` class.
