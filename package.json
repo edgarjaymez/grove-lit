@@ -112,6 +112,5 @@
 	],
 	"engines": {
 		"node": ">=20"
-	},
-	"customElements": "dist/custom-elements.json"
+	}
 }
