@@ -1,4 +1,5 @@
 allowBuilds:
   esbuild: true
+  rs-module-lexer: true
 minimumReleaseAgeExclude:
   - '@terrazzo/token-types@2.4.0'
