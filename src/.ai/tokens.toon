@@ -7,7 +7,7 @@ summary:
   cssVarsDeclared: 648
   tokensUsedByComponents: 126
   byType:
-    dimension: 70
+    dimension: 71
     shadow: 27
     color: 69
     untyped: 216
@@ -42,6 +42,7 @@ tokens[448]{id,type,cssVar,inCss,value,modes,refs}:
   borderWidth.base,dimension,--border-width-base,true,"{softGrid.1}","set:border",softGrid.1
   borderWidth.hairline,dimension,--border-width-hairline,true,0.03125rem,"set:border","\"value\": 0.03125, \"unit\": \"rem\""
   borderWidth.heavy,dimension,--border-width-heavy,true,"{softGrid.2}","set:border",softGrid.2
+  borderWidth.none,dimension,--border-width-none,true,"{softGrid.0}","set:border",softGrid.0
   borderWidth.thick,dimension,--border-width-thick,true,"{softGrid.4}","set:border",softGrid.4
   breakpoints.desktop,dimension,--breakpoints-desktop,true,1536px,"set:spacing","\"value\": 1536, \"unit\": \"px\""
   breakpoints.laptop,dimension,--breakpoints-laptop,true,1280px,"set:spacing","\"value\": 1280, \"unit\": \"px\""
@@ -77,7 +78,7 @@ tokens[448]{id,type,cssVar,inCss,value,modes,refs}:
   color.danger.300,color,--color-danger-300,true,"{\"colorSpace\":\"oklch\",\"components\":[0.68,0.15,22],\"alpha\":1,\"hex\":\"#E66E6D\"}","set:palette-primitives","\"colorSpace\": \"oklch\", \"components\": [0.68, 0.15, 22], \"alpha\": 1, \"hex\": \"#E66E6D\""
   color.danger.400,color,--color-danger-400,true,"{\"colorSpace\":\"oklch\",\"components\":[0.58,0.15,22],\"alpha\":1,\"hex\":\"#C34F51\"}","set:palette-primitives","\"colorSpace\": \"oklch\", \"components\": [0.58, 0.15, 22], \"alpha\": 1, \"hex\": \"#C34F51\""
   color.danger.50,color,--color-danger-50,true,"{\"colorSpace\":\"oklch\",\"components\":[0.93,0.11,22],\"alpha\":1,\"hex\":\"#FFDAD7\"}","set:palette-primitives","\"colorSpace\": \"oklch\", \"components\": [0.93, 0.11, 22], \"alpha\": 1, \"hex\": \"#FFDAD7\""
-  color.danger.500,color,--color-danger-500,true,"{\"colorSpace\":\"oklch\",\"components\":[0.48,0.15,22],\"alpha\":1,\"hex\":\"#9E2B32\"}","set:palette-primitives","\"colorSpace\": \"oklch\", \"components\": [0.48, 0.15, 22], \"alpha\": 1, \"hex\": \"#9E2B32\""
+  color.danger.500,color,--color-danger-500,true,"{\"colorSpace\":\"oklch\",\"components\":[0.48,0.15,22],\"alpha\":1,\"hex\":\"#A12F35\"}","set:palette-primitives","\"colorSpace\": \"oklch\", \"components\": [0.48, 0.15, 22], \"alpha\": 1, \"hex\": \"#A12F35\""
   color.danger.600,color,--color-danger-600,true,"{\"colorSpace\":\"oklch\",\"components\":[0.43,0.15,22],\"alpha\":1,\"hex\":\"#901D27\"}","set:palette-primitives","\"colorSpace\": \"oklch\", \"components\": [0.43, 0.15, 22], \"alpha\": 1, \"hex\": \"#901D27\""
   color.danger.700,color,--color-danger-700,true,"{\"colorSpace\":\"oklch\",\"components\":[0.38,0.15,22],\"alpha\":1,\"hex\":\"#80041A\"}","set:palette-primitives","\"colorSpace\": \"oklch\", \"components\": [0.38, 0.15, 22], \"alpha\": 1, \"hex\": \"#80041A\""
   color.danger.800,color,--color-danger-800,true,"{\"colorSpace\":\"oklch\",\"components\":[0.33,0.15,22],\"alpha\":1,\"hex\":\"#6F000C\"}","set:palette-primitives","\"colorSpace\": \"oklch\", \"components\": [0.33, 0.15, 22], \"alpha\": 1, \"hex\": \"#6F000C\""

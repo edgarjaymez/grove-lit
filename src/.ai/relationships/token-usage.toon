@@ -119,6 +119,7 @@ tokenUsage[126]{token,usedBy,count}:
   --typography-single-line-caption-base,ColorSwatch,1
   --typography-single-line-footnote-base,Tooltip,1
   --typography-single-line-label-base,"Button,IconButton",2
+  --typography-single-line-label-base-letter-spacing,"Button,IconButton",2
   --typography-single-line-label-emphasis,ColorSwatch,1
   --typography-single-line-subheading-base,ToDoCategoryToggler,1
   --typography-single-line-subheading-emphasis,FeedbackStrip,1

@@ -1,6 +1,6 @@
 # Grove Design System
 
-**Version 1.1 — Light & Dark**
+**Version 1.1 — Light & Dark** · reconciled against `src/lib/tokens/tokens.css` on 2026-10-07 (package 0.45.0, token set `2025.10`). Where this document and `tokens.css` disagree on a token name or value, `tokens.css` wins.
 
 ---
 
@@ -47,9 +47,9 @@ Write like helping a colleague, not instructing a stranger. Use "you" freely. Sh
 
 **Display:** Cakra — Experimental display typeface with unique personality, contemporary vibe, bold cuts, geometric tension.
 
-**Body:** Switzer — Clean grotesque with understated character, professional without sterile, warm without soft.
+**Body:** Inclusive Sans — A text font designed for accessibility and readability, with the friendly personality of contemporary neo-grotesques.
 
-**Icons:** Phosphor — Available in Regular and Fill variants.
+**Icons:** Phosphor — SVG web components rendered through `gv-icon`, in Regular and Fill weights.
 
 ### Primary Colors
 
@@ -204,7 +204,7 @@ Primitive colors are the raw palette. All semantic colors derive from these prim
 | `danger/200` | `#FF8D8B` | Coral     |
 | `danger/300` | `#E66E6D` | Poppy     |
 | `danger/400` | `#C34F51` | Vermilion |
-| `danger/500` | `#9E2B32` | Rust      |
+| `danger/500` | `#A12F35` | Rust      |
 | `danger/600` | `#901D27` | Crimson   |
 | `danger/700` | `#80041A` | Carmine   |
 | `danger/800` | `#6F000C` | Burgundy  |
@@ -354,7 +354,7 @@ _Accent has no Path depth._
 | Depth   | Token                    | Hex       | Name    |
 | ------- | ------------------------ | --------- | ------- |
 | Terrace | `surface/danger/terrace` | `#FFC1BE` | Rose    |
-| Summit  | `surface/danger/summit`  | `#9E2B32` | Rust    |
+| Summit  | `surface/danger/summit`  | `#A12F35` | Rust    |
 | Aurora  | `surface/danger/aurora`  | `#80041A` | Carmine |
 
 _Danger has no Path depth._
@@ -457,9 +457,9 @@ Brand and Accent tracks should not contain Danger, Success, or Information track
 
 Aurora is the hover state for Summit elements, or a transient highlight over a resting surface. It is never a resting container and never the parent of another depth. Only Summit changes surface color on hover. Components that take a `surface` (the `GroveSurface` type) accept the aurora values for highlight sections.
 
-#### 8. Floating elements return to Ground.
+#### 8. Floating elements reset context.
 
-Modals, popovers, and tooltips reset context. They start fresh from Ground.
+Modals, popovers, and tooltips don't inherit the depth of whatever they float over. Modals and popovers start fresh from Ground. A tooltip is the exception by design: `gv-tooltip` is a small accent or gray **Summit** bubble with its summit drop shadow as the attention cue.
 
 ### UI Color Distribution
 
@@ -552,47 +552,47 @@ Both provide a single value per surface—no role hierarchy.
 
 ### Design Intent
 
-Grove's type system is built around two contrasting typefaces that never compete with each other: **Cakra** for expressive moments, **Switzer** for everything readable. The distinction is simple — if it serves communication, it's Switzer. If it expresses character, it's Cakra.
+Grove's type system is built around two contrasting typefaces that never compete with each other: **Cakra** for expressive moments, **Inclusive Sans** for everything readable. The distinction is simple — if it serves communication, it's Inclusive Sans. If it expresses character, it's Cakra.
 
 ### Font Pairing Rules
 
-| Family              | When to use                                                                               | When NOT to use                           |
-| ------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------- |
-| **Switzer** (sans)  | Body copy, UI labels, navigation, form fields, captions                                   | Full-page hero text, logotypes            |
-| **Cakra** (display) | Hero headings, section titles in marketing contexts, the `hero` and `display` type styles | Body paragraphs, form labels, button text |
+| Family                    | When to use                                                                               | When NOT to use                           |
+| ------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------- |
+| **Inclusive Sans** (sans) | Body copy, UI labels, navigation, form fields, captions                                   | Full-page hero text, logotypes            |
+| **Cakra** (display)       | Hero headings, section titles in marketing contexts, the `hero` and `display` type styles | Body paragraphs, form labels, button text |
 
-> **Rule:** Never use both Cakra and Switzer on adjacent lines within the same text block. The transition between expressive and functional is always at the component boundary, not mid-paragraph.
+> **Rule:** Never use both Cakra and Inclusive Sans on adjacent lines within the same text block. The transition between expressive and functional is always at the component boundary, not mid-paragraph.
 
 ### Level Selection Guide
 
 Use the composite typography tokens (via CSS classes) rather than assembling font-size + weight + line-height individually.
 
-| UI role                     | Recommended class        | Family  |
-| --------------------------- | ------------------------ | ------- |
-| Page hero / product name    | `.hero.singleline`       | Cakra   |
-| Tagline / campaign headline | `.display.singleline`    | Cakra   |
-| Page title, section heading | `.title.singleline`      | Switzer |
-| Card heading                | `.heading.singleline`    | Switzer |
-| Sub-section header          | `.subheading.singleline` | Switzer |
-| Body copy                   | `.base.multiline`        | Switzer |
-| Secondary / supportive text | `.subtle.multiline`      | Switzer |
-| Blockquote, callout         | `.quote.multiline`       | Switzer |
-| Form label, tag, chip       | `.label.singleline`      | Switzer |
-| Image caption, timestamp    | `.caption.singleline`    | Switzer |
-| Legal text, footnote        | `.footnote.singleline`   | Switzer |
+| UI role                     | Recommended class        | Family         |
+| --------------------------- | ------------------------ | -------------- |
+| Page hero / product name    | `.hero.singleline`       | Cakra          |
+| Tagline / campaign headline | `.display.singleline`    | Cakra          |
+| Page title, section heading | `.title.singleline`      | Inclusive Sans |
+| Card heading                | `.heading.singleline`    | Inclusive Sans |
+| Sub-section header          | `.subheading.singleline` | Inclusive Sans |
+| Body copy                   | `.base.multiline`        | Inclusive Sans |
+| Secondary / supportive text | `.subtle.multiline`      | Inclusive Sans |
+| Blockquote, callout         | `.quote.multiline`       | Inclusive Sans |
+| Form label, tag, chip       | `.label.singleline`      | Inclusive Sans |
+| Image caption, timestamp    | `.caption.singleline`    | Inclusive Sans |
+| Legal text, footnote        | `.footnote.singleline`   | Inclusive Sans |
 
 ### Single-line vs Multi-line
 
 The `.singleline` and `.multiline` suffixes control line-height:
 
-- **`.singleline`** — tight leading (1.0–1.1×). Use for headings, labels, buttons — anything that fits on one line and doesn't need breathing room between lines.
-- **`.multiline`** — looser leading (1.2–1.6×). Use for body copy, descriptions, anything that wraps across two or more lines.
+- **`.singleline`** — tight leading (1.0–1.33×). Use for headings, labels, buttons — anything that fits on one line and doesn't need breathing room between lines.
+- **`.multiline`** — looser leading (1.2–1.67×). Use for body copy, descriptions, anything that wraps across two or more lines.
 
 > **Rule:** Apply `.singleline` to interactive and heading elements. Apply `.multiline` to any text block that might exceed one line.
 
 ### Emphasis
 
-For Switzer levels (title through footnote), add `.emphasis` to increase font-weight to semibold. Use sparingly — only to signal hierarchy within a block, never decoratively.
+For Inclusive Sans levels (title through footnote), add `.emphasis` to raise the weight one step: semibold (600) for every level except `subtle`, whose base is extra-light (200) and whose emphasis is regular (400). Use sparingly — only to signal hierarchy within a block, never decoratively.
 
 ```html
 <span class="label singleline emphasis">Required</span>
@@ -600,9 +600,9 @@ For Switzer levels (title through footnote), add `.emphasis` to increase font-we
 
 `hero` and `display` (Cakra) have no emphasis variant. Cakra's single weight is already expressive enough.
 
-### Icon Fonts
+### Icons
 
-Phosphor comes in two variants: **Regular** (outline strokes) and **Fill** (solid fills).
+Icons are Phosphor SVG web components (`@phosphor-icons/webcomponents`), rendered through `gv-icon` — there is no icon font. The page registers each glyph module it uses. Phosphor comes in two weights: **Regular** (outline strokes) and **Fill** (solid fills); `gv-icon` shows Fill with the `is-filled` attribute, or when an ancestor flips its `--gv-icon-*-display` custom properties (hover fills in `gv-button`).
 
 | Variant | When to use                                    |
 | ------- | ---------------------------------------------- |
@@ -618,57 +618,58 @@ Never use Fill for inactive states — the solid weight implies action or select
 
 ### Font Families
 
-| Token                       | Value         | Usage                        |
-| --------------------------- | ------------- | ---------------------------- |
-| `font-family/sans-serif`    | Switzer       | Body text, UI elements       |
-| `font-family/serif`         | Cakra         | Display, headings, marketing |
-| `font-family/icons-regular` | Phosphor      | Icons (outline)              |
-| `font-family/icons-fill`    | Phosphor-Fill | Icons (solid)                |
+| Token                    | Value                                     | Usage                        |
+| ------------------------ | ----------------------------------------- | ---------------------------- |
+| `font-family/sans-serif` | `"Inclusive Sans", system-ui, sans-serif` | Body text, UI elements       |
+| `font-family/display`    | `"Cakra", serif`                          | Display, headings, marketing |
 
 ### Font Weights
 
-| Style  | Token                            | Value             |
-| ------ | -------------------------------- | ----------------- |
-| Normal | `font-weight/normal/extra-light` | Extralight        |
-| Normal | `font-weight/normal/regular`     | Regular           |
-| Normal | `font-weight/normal/semi-bold`   | Semibold          |
-| Italic | `font-weight/italic/extra-light` | Extralight Italic |
-| Italic | `font-weight/italic/regular`     | Italic            |
-| Italic | `font-weight/italic/semi-bold`   | Semibold Italic   |
+| Token                     | Value | Name       |
+| ------------------------- | ----- | ---------- |
+| `font-weight/extra-light` | 200   | Extralight |
+| `font-weight/regular`     | 400   | Regular    |
+| `font-weight/semi-bold`   | 600   | Semibold   |
+
+There are no italic weight tokens: italics come from `font-style: italic`, which `fonts.css` maps to the Inclusive Sans italic face.
 
 ### Font Size Scale (Digital)
 
-| Token            | Size  | Usage                      |
-| ---------------- | ----- | -------------------------- |
-| `font-size/2xs`  | 10px  | Fine print                 |
-| `font-size/xs`   | 12px  | Captions, labels           |
-| `font-size/sm`   | 14px  | Secondary text             |
-| `font-size/base` | 16px  | Body text                  |
-| `font-size/md`   | 20px  | Large body, small headings |
-| `font-size/lg`   | 24px  | Headings                   |
-| `font-size/xl`   | 32px  | Section headings           |
-| `font-size/2xl`  | 40px  | Page headings              |
-| `font-size/3xl`  | 80px  | Hero text                  |
-| `font-size/4xl`  | 240px | Display                    |
+The scale name and the type level are different things: body copy (`.base`) uses `font-size/md`, not `font-size/base`.
+
+| Token            | Size  | Usage                     |
+| ---------------- | ----- | ------------------------- |
+| `font-size/2xs`  | 10px  | `footnote` level          |
+| `font-size/xs`   | 12px  | `caption` level           |
+| `font-size/sm`   | 14px  | `label` level             |
+| `font-size/base` | 16px  | `subtle` level            |
+| `font-size/md`   | 20px  | `base` (body) and `quote` |
+| `font-size/lg`   | 24px  | `subheading` level        |
+| `font-size/xl`   | 32px  | `heading` level           |
+| `font-size/2xl`  | 40px  | `title` level             |
+| `font-size/3xl`  | 80px  | `display` level           |
+| `font-size/4xl`  | 240px | `hero` level              |
 
 ### Font Size Scale (Print)
 
+Values are soft-grid `rem` steps (shown here in px at 16px root), not points.
+
 | Token            | Size  |
 | ---------------- | ----- |
-| `font-size/2xs`  | 6pt   |
-| `font-size/xs`   | 6pt   |
-| `font-size/sm`   | 8pt   |
-| `font-size/base` | 8pt   |
-| `font-size/md`   | 12pt  |
-| `font-size/lg`   | 16pt  |
-| `font-size/xl`   | 24pt  |
-| `font-size/2xl`  | 32pt  |
-| `font-size/3xl`  | 64pt  |
-| `font-size/4xl`  | 192pt |
+| `font-size/2xs`  | 6px   |
+| `font-size/xs`   | 6px   |
+| `font-size/sm`   | 8px   |
+| `font-size/base` | 8px   |
+| `font-size/md`   | 12px  |
+| `font-size/lg`   | 16px  |
+| `font-size/xl`   | 24px  |
+| `font-size/2xl`  | 32px  |
+| `font-size/3xl`  | 64px  |
+| `font-size/4xl`  | 192px |
 
 ### Line Height
 
-Two modes: **single-line** (labels, buttons) and **multi-line** (paragraphs).
+Two modes: **single-line** (labels, buttons) and **multi-line** (paragraphs). The tokens are unitless ratios; the px values below are those ratios times the matching font size.
 
 #### Single-line (Digital)
 
@@ -682,8 +683,8 @@ Two modes: **single-line** (labels, buttons) and **multi-line** (paragraphs).
 | `line-height/single-line/lg`   | 28px  |
 | `line-height/single-line/xl`   | 36px  |
 | `line-height/single-line/2xl`  | 44px  |
-| `line-height/single-line/3xl`  | 88px  |
-| `line-height/single-line/4xl`  | 264px |
+| `line-height/single-line/3xl`  | 80px  |
+| `line-height/single-line/4xl`  | 240px |
 
 #### Multi-line (Digital)
 
@@ -702,12 +703,12 @@ Two modes: **single-line** (labels, buttons) and **multi-line** (paragraphs).
 
 ### Letter Spacing
 
-| Token                        | Value | Usage                        |
-| ---------------------------- | ----- | ---------------------------- |
-| `letter-spacing/tight`       | -2px  | Display text, Cakra headings |
-| `letter-spacing/normal`      | 0px   | Default                      |
-| `letter-spacing/loose`       | 2px   | All caps labels              |
-| `letter-spacing/extra-loose` | 4px   | Spaced headings              |
+| Token                        | Value | Usage                                |
+| ---------------------------- | ----- | ------------------------------------ |
+| `letter-spacing/tight`       | -2px  | Available; no type level uses it     |
+| `letter-spacing/base`        | 0px   | Default — every Inclusive Sans level |
+| `letter-spacing/loose`       | 2px   | `display` level                      |
+| `letter-spacing/extra-loose` | 4px   | `hero` level                         |
 
 ---
 
@@ -750,7 +751,7 @@ Landing grids use wider margins to give content more breathing room and center t
 | Mobile  | 0px       |
 | Tablet  | 768px     |
 | Laptop  | 1280px    |
-| Desktop | 1560px    |
+| Desktop | 1536px    |
 
 ### Cross-references
 
@@ -818,7 +819,7 @@ Two grid types: **system** (applications) and **landing** (marketing pages).
 | Margin   | 32px   | 64px    |
 | Gutter   | 20px   | 32px    |
 
-#### Desktop (≥ 1560px)
+#### Desktop (≥ 1536px)
 
 | Property | System | Landing |
 | -------- | ------ | ------- |
@@ -1156,7 +1157,7 @@ Every `gv-*` component adopts `componentReset` first in its shadow root, and so 
 
 ### Reduced Motion
 
-With `prefers-reduced-motion: reduce`, every transition and animation inside a Grove shadow root ends instantly, with the same end colours, shadows and visibility. Durations become `0.01ms` rather than `0s`, so `transitionend` still fires, and delays drop to `0s`. Timers aren't motion: `gv-color-swatch`'s three-second "Copied!" hold keeps its length. The rule never reaches a page's own light DOM.
+With `prefers-reduced-motion: reduce`, every transition and animation inside a Grove shadow root ends instantly, with the same end colours, shadows and visibility. Durations become `0.01ms` rather than `0s`, so `transitionend` still fires, delays drop to `0s`, and animations run once. Timers aren't motion: `gv-color-swatch`'s three-second "Copied!" hold keeps its length. The rule never reaches a page's own light DOM.
 
 A component that needs a gentler alternative instead of no transition at all declares its own `!important` rule on a class selector inside `@media (prefers-reduced-motion: reduce)`. It is more specific than the reset's `*`, so it wins.
 
@@ -1186,6 +1187,7 @@ Text-bearing components take their text as content, projected through a `<slot>`
 | Component           | Slot                           | Fallback property    |
 | ------------------- | ------------------------------ | -------------------- |
 | `gv-button`         | default                        | `text`               |
+| `gv-checkbox`       | default, inside the control    | none                 |
 | `gv-title`          | default, inside the `h{level}` | `heading`            |
 | `gv-menu-item`      | default, inside the link       | `label`              |
 | `gv-feedback-strip` | `heading`, `message`           | `heading`, `message` |
