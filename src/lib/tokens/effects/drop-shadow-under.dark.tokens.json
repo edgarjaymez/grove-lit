@@ -8,7 +8,7 @@
 						"color": {
 							"colorSpace": "oklch",
 							"components": [0.33, 0.075, 145],
-							"alpha": 0.8
+							"alpha": 0
 						},
 						"offsetX": "{softGrid.0}",
 						"offsetY": "{softGrid.0}",
@@ -19,7 +19,7 @@
 						"color": {
 							"colorSpace": "oklch",
 							"components": [0.15, 0, 0],
-							"alpha": 0.6
+							"alpha": 0
 						},
 						"offsetX": "{softGrid.0}",
 						"offsetY": "{softGrid.16}",
@@ -34,7 +34,7 @@
 						"color": {
 							"colorSpace": "oklch",
 							"components": [0.48, 0.075, 145],
-							"alpha": 0.6
+							"alpha": 0
 						},
 						"offsetX": "{softGrid.0}",
 						"offsetY": "{softGrid.0}",
@@ -45,7 +45,7 @@
 						"color": {
 							"colorSpace": "oklch",
 							"components": [0.48, 0.075, 145],
-							"alpha": 0.25
+							"alpha": 0
 						},
 						"offsetX": "{softGrid.0}",
 						"offsetY": "{softGrid.0}",
@@ -62,7 +62,7 @@
 						"color": {
 							"colorSpace": "oklch",
 							"components": [0.33, 0.16, 316],
-							"alpha": 0.8
+							"alpha": 0
 						},
 						"offsetX": "{softGrid.0}",
 						"offsetY": "{softGrid.0}",
@@ -73,7 +73,7 @@
 						"color": {
 							"colorSpace": "oklch",
 							"components": [0.15, 0, 0],
-							"alpha": 0.6
+							"alpha": 0
 						},
 						"offsetX": "{softGrid.0}",
 						"offsetY": "{softGrid.16}",
@@ -88,7 +88,7 @@
 						"color": {
 							"colorSpace": "oklch",
 							"components": [0.48, 0.16, 316],
-							"alpha": 0.6
+							"alpha": 0
 						},
 						"offsetX": "{softGrid.0}",
 						"offsetY": "{softGrid.0}",
@@ -99,7 +99,7 @@
 						"color": {
 							"colorSpace": "oklch",
 							"components": [0.48, 0.16, 316],
-							"alpha": 0.25
+							"alpha": 0
 						},
 						"offsetX": "{softGrid.0}",
 						"offsetY": "{softGrid.0}",
@@ -116,7 +116,7 @@
 						"color": {
 							"colorSpace": "oklch",
 							"components": [0.33, 0.01, 70],
-							"alpha": 0.8
+							"alpha": 0
 						},
 						"offsetX": "{softGrid.0}",
 						"offsetY": "{softGrid.0}",
@@ -127,7 +127,7 @@
 						"color": {
 							"colorSpace": "oklch",
 							"components": [0.15, 0, 0],
-							"alpha": 0.6
+							"alpha": 0
 						},
 						"offsetX": "{softGrid.0}",
 						"offsetY": "{softGrid.16}",
@@ -142,7 +142,7 @@
 						"color": {
 							"colorSpace": "oklch",
 							"components": [0.48, 0.01, 70],
-							"alpha": 0.6
+							"alpha": 0
 						},
 						"offsetX": "{softGrid.0}",
 						"offsetY": "{softGrid.0}",
@@ -153,7 +153,7 @@
 						"color": {
 							"colorSpace": "oklch",
 							"components": [0.48, 0.01, 70],
-							"alpha": 0.25
+							"alpha": 0
 						},
 						"offsetX": "{softGrid.0}",
 						"offsetY": "{softGrid.0}",
@@ -170,7 +170,7 @@
 						"color": {
 							"colorSpace": "oklch",
 							"components": [0.33, 0.1, 238],
-							"alpha": 0.8
+							"alpha": 0
 						},
 						"offsetX": "{softGrid.0}",
 						"offsetY": "{softGrid.0}",
@@ -181,7 +181,7 @@
 						"color": {
 							"colorSpace": "oklch",
 							"components": [0.15, 0, 0],
-							"alpha": 0.6
+							"alpha": 0
 						},
 						"offsetX": "{softGrid.0}",
 						"offsetY": "{softGrid.16}",
@@ -196,7 +196,7 @@
 						"color": {
 							"colorSpace": "oklch",
 							"components": [0.48, 0.1, 238],
-							"alpha": 0.6
+							"alpha": 0
 						},
 						"offsetX": "{softGrid.0}",
 						"offsetY": "{softGrid.0}",
@@ -207,7 +207,7 @@
 						"color": {
 							"colorSpace": "oklch",
 							"components": [0.48, 0.1, 238],
-							"alpha": 0.25
+							"alpha": 0
 						},
 						"offsetX": "{softGrid.0}",
 						"offsetY": "{softGrid.0}",
@@ -224,7 +224,7 @@
 						"color": {
 							"colorSpace": "oklch",
 							"components": [0.33, 0.15, 22],
-							"alpha": 0.8
+							"alpha": 0
 						},
 						"offsetX": "{softGrid.0}",
 						"offsetY": "{softGrid.0}",
@@ -235,7 +235,7 @@
 						"color": {
 							"colorSpace": "oklch",
 							"components": [0.15, 0, 0],
-							"alpha": 0.6
+							"alpha": 0
 						},
 						"offsetX": "{softGrid.0}",
 						"offsetY": "{softGrid.16}",
@@ -250,7 +250,7 @@
 						"color": {
 							"colorSpace": "oklch",
 							"components": [0.48, 0.15, 22],
-							"alpha": 0.6
+							"alpha": 0
 						},
 						"offsetX": "{softGrid.0}",
 						"offsetY": "{softGrid.0}",
@@ -261,7 +261,7 @@
 						"color": {
 							"colorSpace": "oklch",
 							"components": [0.48, 0.15, 22],
-							"alpha": 0.25
+							"alpha": 0
 						},
 						"offsetX": "{softGrid.0}",
 						"offsetY": "{softGrid.0}",
@@ -278,7 +278,7 @@
 						"color": {
 							"colorSpace": "oklch",
 							"components": [0.33, 0.1, 168],
-							"alpha": 0.8
+							"alpha": 0
 						},
 						"offsetX": "{softGrid.0}",
 						"offsetY": "{softGrid.0}",
@@ -289,7 +289,7 @@
 						"color": {
 							"colorSpace": "oklch",
 							"components": [0.15, 0, 0],
-							"alpha": 0.6
+							"alpha": 0
 						},
 						"offsetX": "{softGrid.0}",
 						"offsetY": "{softGrid.16}",
@@ -304,7 +304,7 @@
 						"color": {
 							"colorSpace": "oklch",
 							"components": [0.48, 0.1, 168],
-							"alpha": 0.6
+							"alpha": 0
 						},
 						"offsetX": "{softGrid.0}",
 						"offsetY": "{softGrid.0}",
@@ -315,7 +315,7 @@
 						"color": {
 							"colorSpace": "oklch",
 							"components": [0.48, 0.1, 168],
-							"alpha": 0.25
+							"alpha": 0
 						},
 						"offsetX": "{softGrid.0}",
 						"offsetY": "{softGrid.0}",

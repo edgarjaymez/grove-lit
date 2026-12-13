@@ -1,5 +1,5 @@
-generated: "2026-10-07T21:39:34.892788+00:00"
-tokenUsage[132]{token,usedBy,count}:
+generated: "2026-12-13T21:26:03.412195+00:00"
+tokenUsage[126]{token,usedBy,count}:
   --border-radius-8xl,"Button,IconButton",2
   --border-radius-base,Tooltip,1
   --border-radius-lg,ToDoCategoryToggler,1
@@ -115,9 +115,7 @@ tokenUsage[132]{token,usedBy,count}:
   --typography-multi-line-footnote-base,Tooltip,1
   --typography-multi-line-title-emphasis,Title,1
   --typography-single-line-base-base,"Button,Checkbox,ColorSwatch,IconButton,MenuItem,ToDoListItem",6
-  --typography-single-line-base-base-letter-spacing,"Button,IconButton,MenuItem",3
   --typography-single-line-base-emphasis,MenuItem,1
-  --typography-single-line-base-emphasis-letter-spacing,MenuItem,1
   --typography-single-line-caption-base,ColorSwatch,1
   --typography-single-line-footnote-base,Tooltip,1
   --typography-single-line-label-base,"Button,IconButton",2
@@ -126,9 +124,6 @@ tokenUsage[132]{token,usedBy,count}:
   --typography-single-line-subheading-base,ToDoCategoryToggler,1
   --typography-single-line-subheading-emphasis,FeedbackStrip,1
   --typography-single-line-subtle-base,"FeedbackStrip,MenuItem,TextInput,ToDoListItem",4
-  --typography-single-line-subtle-base-letter-spacing,MenuItem,1
   --typography-single-line-subtle-emphasis,"Button,IconButton,MenuItem",3
-  --typography-single-line-subtle-emphasis-letter-spacing,"Button,IconButton,MenuItem",3
   --typography-single-line-title-base,"BackButton,Title",2
-  --typography-single-line-title-base-letter-spacing,"BackButton,Title",2
   --typography-single-line-title-emphasis,ToDoCategoryToggler,1
