@@ -256,6 +256,129 @@
 				"terrace": { "$value": "{color.accent.700}" },
 				"summit": { "$value": "{color.accent.800}" }
 			}
+		},
+		"iconOn": {
+			"ground": {
+				"base": { "$value": "{color.gray.50}" },
+				"subtle": { "$value": "{color.gray.200}" },
+				"emphasis": { "$value": "{color.brand.100}" },
+				"unvisitedLink": { "$value": "{color.accent.100}" },
+				"visitedLink": { "$value": "{color.information.100}" }
+			},
+			"brand": {
+				"terrace": {
+					"base": { "$value": "{color.brand.50}" },
+					"subtle": { "$value": "{color.brand.100}" },
+					"emphasis": { "$value": "{color.base.light}" },
+					"unvisitedLink": { "$value": "{color.accent.100}" },
+					"visitedLink": { "$value": "{color.information.100}" }
+				},
+				"path": {
+					"base": { "$value": "{color.brand.50}" },
+					"subtle": { "$value": "{color.brand.100}" },
+					"unvisitedLink": { "$value": "{color.accent.100}" },
+					"visitedLink": { "$value": "{color.information.100}" }
+				},
+				"summit": {
+					"base": { "$value": "{color.base.light}" },
+					"subtle": { "$value": "{color.brand.50}" }
+				},
+				"aurora": {
+					"base": { "$value": "{color.base.light}" },
+					"subtle": { "$value": "{color.brand.50}" }
+				}
+			},
+			"accent": {
+				"terrace": {
+					"base": { "$value": "{color.accent.50}" },
+					"subtle": { "$value": "{color.accent.100}" },
+					"emphasis": { "$value": "{color.base.light}" },
+					"unvisitedLink": { "$value": "{color.brand.100}" },
+					"visitedLink": { "$value": "{color.information.100}" }
+				},
+				"summit": {
+					"base": { "$value": "{color.base.light}" },
+					"subtle": { "$value": "{color.accent.50}" }
+				},
+				"aurora": {
+					"base": { "$value": "{color.base.light}" },
+					"subtle": { "$value": "{color.accent.50}" }
+				}
+			},
+			"gray": {
+				"terrace": {
+					"base": { "$value": "{color.gray.50}" },
+					"subtle": { "$value": "{color.gray.100}" },
+					"emphasis": { "$value": "{color.base.light}" },
+					"unvisitedLink": { "$value": "{color.accent.100}" },
+					"visitedLink": { "$value": "{color.information.100}" }
+				},
+				"path": {
+					"base": { "$value": "{color.gray.50}" },
+					"subtle": { "$value": "{color.gray.100}" },
+					"unvisitedLink": { "$value": "{color.accent.100}" },
+					"visitedLink": { "$value": "{color.information.100}" }
+				},
+				"summit": {
+					"base": { "$value": "{color.base.light}" },
+					"subtle": { "$value": "{color.gray.50}" }
+				},
+				"aurora": {
+					"base": { "$value": "{color.base.light}" },
+					"subtle": { "$value": "{color.gray.50}" }
+				}
+			},
+			"information": {
+				"terrace": {
+					"base": { "$value": "{color.information.50}" },
+					"subtle": { "$value": "{color.information.100}" },
+					"emphasis": { "$value": "{color.base.light}" },
+					"unvisitedLink": { "$value": "{color.accent.100}" },
+					"visitedLink": { "$value": "{color.brand.100}" }
+				},
+				"summit": {
+					"base": { "$value": "{color.base.light}" },
+					"subtle": { "$value": "{color.information.50}" }
+				},
+				"aurora": {
+					"base": { "$value": "{color.base.light}" },
+					"subtle": { "$value": "{color.information.50}" }
+				}
+			},
+			"danger": {
+				"terrace": {
+					"base": { "$value": "{color.danger.50}" },
+					"subtle": { "$value": "{color.danger.100}" },
+					"emphasis": { "$value": "{color.base.light}" },
+					"unvisitedLink": { "$value": "{color.accent.100}" },
+					"visitedLink": { "$value": "{color.information.100}" }
+				},
+				"summit": {
+					"base": { "$value": "{color.base.light}" },
+					"subtle": { "$value": "{color.danger.50}" }
+				},
+				"aurora": {
+					"base": { "$value": "{color.base.light}" },
+					"subtle": { "$value": "{color.danger.50}" }
+				}
+			},
+			"success": {
+				"terrace": {
+					"base": { "$value": "{color.success.50}" },
+					"subtle": { "$value": "{color.success.100}" },
+					"emphasis": { "$value": "{color.base.light}" },
+					"unvisitedLink": { "$value": "{color.accent.100}" },
+					"visitedLink": { "$value": "{color.information.100}" }
+				},
+				"summit": {
+					"base": { "$value": "{color.base.light}" },
+					"subtle": { "$value": "{color.success.50}" }
+				},
+				"aurora": {
+					"base": { "$value": "{color.base.light}" },
+					"subtle": { "$value": "{color.success.50}" }
+				}
+			}
 		}
 	}
 }
