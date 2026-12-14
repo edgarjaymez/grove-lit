@@ -6,7 +6,7 @@ import './Button.js';
 interface Args {
 	text: string;
 	variant: 'filled' | 'tonal' | 'outlined' | 'ghost';
-	color: 'accent' | 'gray';
+	color: 'accent' | 'gray' | 'danger';
 	size: 'lg' | 'md' | 'sm';
 	icon: string;
 	disabled: boolean;
@@ -32,7 +32,7 @@ const meta: Meta<Args> = {
 	argTypes: {
 		text: { control: 'text' },
 		variant: { control: 'select', options: ['filled', 'tonal', 'outlined', 'ghost'] },
-		color: { control: 'select', options: ['accent', 'gray'] },
+		color: { control: 'select', options: ['accent', 'gray', 'danger'] },
 		size: { control: 'select', options: ['lg', 'md', 'sm'] },
 		icon: { control: 'text' },
 		disabled: { control: 'boolean' }
@@ -54,6 +54,7 @@ export const Tonal: Story = { args: { variant: 'tonal' } };
 export const Outlined: Story = { args: { variant: 'outlined' } };
 export const Ghost: Story = { args: { variant: 'ghost' } };
 export const Gray: Story = { args: { color: 'gray' } };
+export const Danger: Story = { args: { color: 'danger' } };
 export const Large: Story = { args: { size: 'lg' } };
 export const Small: Story = { args: { size: 'sm' } };
 export const WithIcon: Story = { args: { icon: 'tree' } };
