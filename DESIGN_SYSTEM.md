@@ -461,6 +461,10 @@ Aurora is the hover state for Summit elements, or a transient highlight over a r
 
 Modals, popovers, and tooltips don't inherit the depth of whatever they float over. Modals and popovers start fresh from Ground. A tooltip is the exception by design: `gv-tooltip` is a small accent or gray **Summit** bubble with its summit drop shadow as the attention cue.
 
+#### 9. Transparent is a hidden surface.
+
+An element with a transparent background SHALL still start from a surface, which is then hidden. In Figma, apply the surface fill and hide it; never leave the fill empty. The hidden surface decides the element's `text-on`, `icon-on`, and `border-around` tokens, exactly as if it were visible. Outlined and ghost buttons are a hidden **Terrace**: their text is `text-on/{track}/terrace/base` and the outlined border is `border-around/{track}/terrace`, which matches that text color. When such an element turns Aurora on hover or press, it takes Aurora's tokens, including `border-around/{track}/aurora`.
+
 ### UI Color Distribution
 
 A guideline for visual balance:
@@ -534,6 +538,8 @@ Used for component edges: input fields, cards, containers.
 border-around/ground
 border-around/{track}/{depth}
 ```
+
+Pick the border of the surface the element itself is, hidden or not (see [Composition Rule 9](#9-transparent-is-a-hidden-surface)). An outlined control is a hidden Terrace, so it uses `border-around/{track}/terrace`, which equals the Terrace's base text color. On hover it is Aurora and uses `border-around/{track}/aurora`.
 
 ### Divider-on
 
