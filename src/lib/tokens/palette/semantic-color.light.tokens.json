@@ -161,34 +161,34 @@
 		"borderAround": {
 			"ground": { "$value": "{color.gray.100}" },
 			"brand": {
-				"terrace": { "$value": "{color.brand.200}" },
+				"terrace": { "$value": "{color.brand.950}" },
 				"path": { "$value": "{color.brand.300}" },
 				"summit": { "$value": "{color.brand.700}" },
 				"aurora": { "$value": "{color.brand.900}" }
 			},
 			"accent": {
-				"terrace": { "$value": "{color.accent.200}" },
+				"terrace": { "$value": "{color.accent.950}" },
 				"summit": { "$value": "{color.accent.700}" },
 				"aurora": { "$value": "{color.accent.900}" }
 			},
 			"gray": {
-				"terrace": { "$value": "{color.gray.200}" },
+				"terrace": { "$value": "{color.gray.950}" },
 				"path": { "$value": "{color.gray.300}" },
 				"summit": { "$value": "{color.gray.700}" },
 				"aurora": { "$value": "{color.gray.900}" }
 			},
 			"information": {
-				"terrace": { "$value": "{color.information.200}" },
+				"terrace": { "$value": "{color.information.950}" },
 				"summit": { "$value": "{color.information.700}" },
 				"aurora": { "$value": "{color.information.900}" }
 			},
 			"danger": {
-				"terrace": { "$value": "{color.danger.200}" },
+				"terrace": { "$value": "{color.danger.950}" },
 				"summit": { "$value": "{color.danger.700}" },
 				"aurora": { "$value": "{color.danger.900}" }
 			},
 			"success": {
-				"terrace": { "$value": "{color.success.200}" },
+				"terrace": { "$value": "{color.success.950}" },
 				"summit": { "$value": "{color.success.700}" },
 				"aurora": { "$value": "{color.success.900}" }
 			}
