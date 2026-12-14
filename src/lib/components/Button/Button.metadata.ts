@@ -8,9 +8,9 @@ export const ButtonMetadata = {
 			'Primary interactive element for triggering actions. Supports visual hierarchy through style and color variants, optional leading icon, and three sizes.',
 		type: 'interactive',
 		path: 'src/lib/components/Button/Button.ts',
-		version: '1.2.0',
+		version: '1.3.0',
 		created: '2026/03/08',
-		modified: '2026/09/28'
+		modified: '2026/12/13'
 	},
 	phosphor: {
 		prop: 'icon',
@@ -61,6 +61,12 @@ export const ButtonMetadata = {
 				name: 'tertiary-action',
 				description: 'Tertiary or contextual action with minimal visual weight',
 				composition: `<gv-button text="View details" variant="ghost" color="gray" size="sm"></gv-button>`
+			},
+			{
+				name: 'destructive-action',
+				description:
+					'Confirms a destructive or irreversible action (delete, remove, revoke), usually beside a gray cancel button',
+				composition: `<gv-button text="Delete project" variant="filled" color="danger" size="md"></gv-button>`
 			}
 		],
 
@@ -85,6 +91,12 @@ export const ButtonMetadata = {
 				reason: 'Ghost buttons have minimal affordance and can be missed by users',
 				alternative:
 					'Reserve ghost for tertiary or in-context utility actions; use filled or tonal for primary'
+			},
+			{
+				scenario: 'Using the danger color for emphasis on a non-destructive action',
+				reason:
+					'Danger signals an irreversible consequence; using it for emphasis dilutes the warning',
+				alternative: 'Use accent for emphasis; reserve danger for delete, remove or revoke actions'
 			}
 		]
 	},
@@ -107,11 +119,13 @@ export const ButtonMetadata = {
 
 		interactions: {
 			click: 'Triggers onclick handler',
-			hover: 'Background transitions to aurora surface level; icon switches to filled variant',
-			active: 'Background stays at aurora level; drop shadow removed',
+			hover:
+				'Background transitions to the aurora surface and the icon switches to its filled variant. Filled keeps its summit drop shadow and tonal its terrace one; outlined and ghost gain the terrace drop shadow, and outlined takes the aurora border',
+			active: 'Background stays at the aurora surface with the filled icon; drop shadow removed',
 			focus:
 				"Grove focus ring on :focus-visible: the surrounding surface's --gv-focus-ring, else the Ground ring; a system-colour outline under forced colours",
-			disabled: '50% opacity; cursor changes to not-allowed; pointer events blocked'
+			disabled:
+				'Resting appearance at 50% opacity without a drop shadow; cursor changes to not-allowed; pointer events blocked'
 		}
 	},
 
@@ -124,18 +138,20 @@ export const ButtonMetadata = {
 				tonal:
 					'Medium prominence on a terrace surface. Secondary action that still needs visual weight.',
 				outlined:
-					'Low prominence with a border and transparent fill. Alternative or cancel actions.',
+					'Low prominence: a hidden Terrace with its border-around. Alternative or cancel actions.',
 				ghost:
-					'Minimal visual weight — no border or fill until hovered. Tertiary or in-context actions.'
+					'Minimal visual weight: a hidden Terrace, no border or fill until hovered. Tertiary or in-context actions.'
 			}
 		},
 		color: {
-			options: ['accent', 'gray'],
+			options: ['accent', 'gray', 'danger'],
 			default: 'accent',
 			purpose: {
 				accent:
 					'Primary brand emphasis. Default when the action is the main thing a user should do.',
-				gray: 'Neutral emphasis. Use when the action is utility or should not compete with an accent action nearby.'
+				gray: 'Neutral emphasis. Use when the action is utility or should not compete with an accent action nearby.',
+				danger:
+					'Destructive or irreversible actions (delete, remove, revoke). Pair with a gray cancel action; never use for emphasis alone.'
 			}
 		},
 		size: {
@@ -166,8 +182,18 @@ export const ButtonMetadata = {
 
 	aiHints: {
 		priority: 'high',
-		keywords: ['button', 'cta', 'submit', 'action', 'click', 'trigger', 'call-to-action'],
+		keywords: [
+			'button',
+			'cta',
+			'submit',
+			'action',
+			'click',
+			'trigger',
+			'call-to-action',
+			'destructive',
+			'delete'
+		],
 		context:
-			'Use for any user-initiated action. Choose style and color based on visual hierarchy: filled accent for primary, tonal for secondary, outlined/ghost for tertiary. Add icon for reinforcement, never as the sole label.'
+			'Use for any user-initiated action. Choose style and color based on visual hierarchy: filled accent for primary, tonal for secondary, outlined/ghost for tertiary, danger only for destructive actions. Add icon for reinforcement, never as the sole label.'
 	}
 } satisfies ComponentMetadata;

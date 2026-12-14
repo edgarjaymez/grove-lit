@@ -33,7 +33,7 @@ import { SlotContent } from '../../utils/slot-content.js';
 
 ```ts
 type ButtonVariant = 'filled' | 'tonal' | 'outlined' | 'ghost';
-type ButtonColor = 'accent' | 'gray';
+type ButtonColor = 'accent' | 'gray' | 'danger';
 type ButtonSize = 'lg' | 'md' | 'sm';
 type ButtonType = 'button' | 'submit' | 'reset';
 ```

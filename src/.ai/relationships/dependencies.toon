@@ -1,4 +1,4 @@
-generated: "2026-12-13T21:26:03.261355+00:00"
+generated: "2026-12-14T00:41:24.231356+00:00"
 npmPackages:
   lit:
     version: 3.3.3
@@ -34,11 +34,11 @@ utilities:
     usedIn[0]:
     purpose: Utility functions
   "src/lib/surfaces.ts":
-    exports[2]: GROVE_SURFACES,isAurora
+    exports[2]: isAurora,GROVE_SURFACES
     usedIn[0]:
     purpose: Utility functions
   "src/lib/index.ts":
-    exports[35]: Button,TextureMetadata,FeedbackStrip,ToDoListItem,Checkbox,BackButtonMetadata,MenuItemMetadata,Title,TooltipMetadata,TitleMetadata,MenuItem,ToDoCategoryToggler,BackButton,ColorSwatch,Isotype,ToDoCategoryTogglerMetadata,IconButtonMetadata,isAurora,TextInputMetadata,TextInput,Icon,IsotypeMetadata,componentReset,GROVE_SURFACES,ToDoListItemMetadata,FeedbackStripMetadata,visuallyHidden,IconMetadata,CheckboxMetadata,Tooltip,IconButton,focusRing,Texture,ButtonMetadata,ColorSwatchMetadata
+    exports[35]: Icon,CheckboxMetadata,TextInput,IsotypeMetadata,Texture,ColorSwatch,ColorSwatchMetadata,TextInputMetadata,componentReset,Isotype,ToDoCategoryTogglerMetadata,IconButton,BackButton,Checkbox,FeedbackStrip,focusRing,TooltipMetadata,ToDoListItemMetadata,TitleMetadata,GROVE_SURFACES,Button,FeedbackStripMetadata,IconButtonMetadata,visuallyHidden,MenuItem,ToDoListItem,Tooltip,IconMetadata,BackButtonMetadata,ToDoCategoryToggler,Title,TextureMetadata,isAurora,ButtonMetadata,MenuItemMetadata
     usedIn[0]:
     purpose: Utility functions
   "src/lib/styles/reduced-motion.browser.test.ts":
@@ -86,7 +86,7 @@ utilities:
     usedIn[0]:
     purpose: Utility functions
   "src/lib/components/FeedbackStrip/FeedbackStrip.stories.ts":
-    exports[9]: Danger,LongMessage,Information,HeadingOnly,StaticNotice,Default,Announce,QuietFailure,Slotted
+    exports[9]: Slotted,Default,HeadingOnly,Announce,Danger,QuietFailure,StaticNotice,LongMessage,Information
     usedIn[0]:
     purpose: Utility functions
   "src/lib/components/FeedbackStrip/FeedbackStrip.ts":
@@ -106,7 +106,7 @@ utilities:
     usedIn[0]:
     purpose: Utility functions
   "src/lib/components/Isotype/Isotype.stories.ts":
-    exports[9]: Accent,AccentDark,Large,Default,Small,WithLabel,Base,BrandLight,BrandDark
+    exports[9]: Default,WithLabel,Accent,Large,Small,BrandLight,AccentDark,BrandDark,Base
     usedIn[0]:
     purpose: Utility functions
   "src/lib/components/Isotype/Isotype.metadata.ts":
@@ -122,11 +122,11 @@ utilities:
     usedIn[0]:
     purpose: Utility functions
   "src/lib/components/Tooltip/Tooltip.stories.ts":
-    exports[7]: WithoutIcon,SimpleGray,CompleteGray,Default,Pressed,Slotted,Complete
+    exports[7]: Slotted,Default,SimpleGray,Complete,WithoutIcon,Pressed,CompleteGray
     usedIn[0]:
     purpose: Utility functions
   "src/lib/components/ToDoCategoryToggler/ToDoCategoryToggler.stories.ts":
-    exports[9]: Accent,Information,Selected,Gray,Default,WithIcon,Brand,Disabled,SelectedAccent
+    exports[9]: Disabled,SelectedAccent,Default,Selected,Brand,Accent,Gray,Information,WithIcon
     usedIn[0]:
     purpose: Utility functions
   "src/lib/components/ToDoCategoryToggler/ToDoCategoryToggler.metadata.ts":
@@ -142,7 +142,7 @@ utilities:
     usedIn[0]:
     purpose: Utility functions
   "src/lib/components/ToDoListItem/ToDoListItem.stories.ts":
-    exports[2]: Default,Done
+    exports[2]: Done,Default
     usedIn[0]:
     purpose: Utility functions
   "src/lib/components/ToDoListItem/ToDoListItem.metadata.ts":
@@ -158,7 +158,7 @@ utilities:
     usedIn[0]:
     purpose: Utility functions
   "src/lib/components/Title/Title.stories.ts":
-    exports[9]: NoIcon,Level1,LongHeading,Default,Slotted,Surfaces,Narrow,Level3,NarrowNoIcon
+    exports[9]: Level1,Slotted,NoIcon,Default,Surfaces,LongHeading,Level3,NarrowNoIcon,Narrow
     usedIn[0]:
     purpose: Utility functions
   "src/lib/components/Title/Title.metadata.ts":
@@ -174,7 +174,7 @@ utilities:
     usedIn[0]:
     purpose: Utility functions
   "src/lib/components/TextInput/TextInput.stories.ts":
-    exports[5]: Gray,Default,Error,Filled,Disabled
+    exports[5]: Disabled,Error,Default,Gray,Filled
     usedIn[0]:
     purpose: Utility functions
   "src/lib/components/Checkbox/Checkbox.ts":
@@ -186,11 +186,11 @@ utilities:
     usedIn[0]:
     purpose: Utility functions
   "src/lib/components/Checkbox/Checkbox.stories.ts":
-    exports[8]: XL,DisabledChecked,Default,Labelled,LabelledXL,Checked,Disabled,XLChecked
+    exports[8]: Disabled,Default,LabelledXL,XLChecked,Checked,DisabledChecked,XL,Labelled
     usedIn[0]:
     purpose: Utility functions
   "src/lib/components/MenuItem/MenuItem.stories.ts":
-    exports[7]: Active,Default,SmallActive,Small,Sidebar,Slotted,LanguageSwitcher
+    exports[7]: Slotted,Default,Sidebar,Active,Small,LanguageSwitcher,SmallActive
     usedIn[0]:
     purpose: Utility functions
   "src/lib/components/MenuItem/MenuItem.metadata.ts":
@@ -206,7 +206,7 @@ utilities:
     usedIn[0]:
     purpose: Utility functions
   "src/lib/components/Button/Button.stories.ts":
-    exports[10]: Gray,Ghost,Default,Large,Outlined,Small,Tonal,WithIcon,Slotted,Disabled
+    exports[11]: Disabled,Slotted,Default,Ghost,Gray,Danger,Large,Small,Outlined,Tonal,WithIcon
     usedIn[0]:
     purpose: Utility functions
   "src/lib/components/Button/Button.ts":
@@ -222,7 +222,7 @@ utilities:
     usedIn[0]:
     purpose: Utility functions
   "src/lib/components/ColorSwatch/ColorSwatch.stories.ts":
-    exports[11]: Accent,Danger,OklchCopied,OklchCopyFocused,HexCopyFocused,Default,BaseDark,HexCopied,BaseNight,BaseLight,DarkShade
+    exports[11]: Default,OklchCopyFocused,OklchCopied,HexCopied,Accent,Danger,DarkShade,BaseNight,BaseLight,BaseDark,HexCopyFocused
     usedIn[0]:
     purpose: Utility functions
   "src/lib/components/ColorSwatch/ColorSwatch.metadata.ts":
@@ -238,7 +238,7 @@ utilities:
     usedIn[0]:
     purpose: Utility functions
   "src/lib/components/Texture/Texture.stories.ts":
-    exports[6]: OnTerrace,WithContent,Tinted,Default,OnGround,Coarse
+    exports[6]: Default,OnGround,OnTerrace,Coarse,Tinted,WithContent
     usedIn[0]:
     purpose: Utility functions
   "src/lib/components/Texture/Texture.metadata.ts":
@@ -254,11 +254,11 @@ utilities:
     usedIn[0]:
     purpose: Utility functions
   "src/lib/components/IconButton/IconButton.stories.ts":
-    exports[8]: Gray,Ghost,Default,Outlined,Small,Medium,Tonal,Disabled
+    exports[8]: Disabled,Default,Ghost,Medium,Gray,Small,Outlined,Tonal
     usedIn[0]:
     purpose: Utility functions
   "src/lib/components/Icon/Icon.stories.ts":
-    exports[5]: FillOnHover,Unregistered,Default,Labelled,Filled
+    exports[5]: Default,FillOnHover,Filled,Unregistered,Labelled
     usedIn[0]:
     purpose: Utility functions
   "src/lib/components/Icon/Icon.browser.test.ts":
@@ -266,7 +266,7 @@ utilities:
     usedIn[0]:
     purpose: Utility functions
   "src/lib/components/Icon/phosphor.ts":
-    exports[7]: claimReport,phosphorModule,GRACE_MS,phosphorTag,resetReports,warningsEnabled,missingGlyphMessage
+    exports[7]: resetReports,phosphorModule,claimReport,missingGlyphMessage,phosphorTag,warningsEnabled,GRACE_MS
     usedIn[0]:
     purpose: Utility functions
   "src/lib/components/Icon/Icon.metadata.ts":
@@ -290,7 +290,7 @@ utilities:
     usedIn[0]:
     purpose: Utility functions
   "src/lib/components/BackButton/BackButton.stories.ts":
-    exports[3]: LogsBackEvent,CustomIcon,Default
+    exports[3]: CustomIcon,Default,LogsBackEvent
     usedIn[0]:
     purpose: Utility functions
   "src/lib/tokens/contrast.test.ts":
