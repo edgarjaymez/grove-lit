@@ -1,11 +1,11 @@
 version: 1.0.0
-generated: "2026-12-13T21:26:03.412195+00:00"
+generated: "2026-12-14T00:41:24.301054+00:00"
 generatedBy: index-design-tokens
 format: toon
 summary:
-  totalTokens: 448
-  cssVarsDeclared: 648
-  tokensUsedByComponents: 126
+  totalTokens: 449
+  cssVarsDeclared: 649
+  tokensUsedByComponents: 136
   byType:
     dimension: 71
     shadow: 27
@@ -19,13 +19,13 @@ summary:
     resolver: src/lib/tokens/main.resolver.json
     css: src/lib/tokens/tokens.css
   audit:
-    orphanTokens: 252
+    orphanTokens: 246
     undefinedRefsFromComponents: 1
     componentLocalVars: 3
     undefinedRefsInCss: 0
     jsonCssDrift: 0
 note: "Per-mode values are summarized as `modes`; full per-permutation values live in the compiled CSS (this index maps + audits, it does not duplicate the CSS)."
-tokens[448]{id,type,cssVar,inCss,value,modes,refs}:
+tokens[449]{id,type,cssVar,inCss,value,modes,refs}:
   borderRadius.10xl,dimension,--border-radius-10xl,true,"{softGrid.56}","set:border",softGrid.56
   borderRadius.12xl,dimension,--border-radius-12xl,true,"{softGrid.64}","set:border",softGrid.64
   borderRadius.2xl,dimension,--border-radius-2xl,true,"{softGrid.24}","set:border",softGrid.24
@@ -198,25 +198,25 @@ tokens[448]{id,type,cssVar,inCss,value,modes,refs}:
   ringOn.success.terrace,shadow,--ring-on-success-terrace,true,"[{'color': '{semanticColor.surface.success.terrace}', 'offsetX': '{dimensions.offset.offsetX}', 'offsetY': '{dimensions.offset.offsetY}', 'blur': '{dimensions.offset.blur}', 'spread': '{dimensions.offset.spread}'}, {'color': '{color.accent.500}', 'offsetX': '{dimensions.base.offsetX}', 'offsetY': '{dimensions.base.offsetY}', 'blur': '{dimensions.base.blur}', 'spread': '{dimensions.base.spread}'}]","theme:dark,theme:light","\"color\": \"{color.accent.300,\"color\": \"{color.accent.500,\"color\": \"{semanticColor.surface.success.terrace,dimensions.base.blur,dimensions.base.offsetX,dimensions.base.offsetY,dimensions.base.spread,dimensions.offset.blur,dimensions.offset.offsetX,dimensions.offset.offsetY,dimensions.offset.spread"
   semanticColor.borderAround.accent.aurora,"",--semantic-color-border-around-accent-aurora,true,"{color.accent.900}","theme:dark,theme:light","color.accent.300,color.accent.900"
   semanticColor.borderAround.accent.summit,"",--semantic-color-border-around-accent-summit,true,"{color.accent.700}","theme:dark,theme:light","color.accent.400,color.accent.700"
-  semanticColor.borderAround.accent.terrace,"",--semantic-color-border-around-accent-terrace,true,"{color.accent.200}","theme:dark,theme:light","color.accent.200,color.accent.700"
+  semanticColor.borderAround.accent.terrace,"",--semantic-color-border-around-accent-terrace,true,"{color.accent.950}","theme:dark,theme:light","color.accent.50,color.accent.950"
   semanticColor.borderAround.brand.aurora,"",--semantic-color-border-around-brand-aurora,true,"{color.brand.900}","theme:dark,theme:light","color.brand.300,color.brand.900"
   semanticColor.borderAround.brand.path,"",--semantic-color-border-around-brand-path,true,"{color.brand.300}","theme:dark,theme:light","color.brand.300,color.brand.500"
   semanticColor.borderAround.brand.summit,"",--semantic-color-border-around-brand-summit,true,"{color.brand.700}","theme:dark,theme:light","color.brand.400,color.brand.700"
-  semanticColor.borderAround.brand.terrace,"",--semantic-color-border-around-brand-terrace,true,"{color.brand.200}","theme:dark,theme:light","color.brand.200,color.brand.700"
+  semanticColor.borderAround.brand.terrace,"",--semantic-color-border-around-brand-terrace,true,"{color.brand.950}","theme:dark,theme:light","color.brand.50,color.brand.950"
   semanticColor.borderAround.danger.aurora,"",--semantic-color-border-around-danger-aurora,true,"{color.danger.900}","theme:dark,theme:light","color.danger.300,color.danger.900"
   semanticColor.borderAround.danger.summit,"",--semantic-color-border-around-danger-summit,true,"{color.danger.700}","theme:dark,theme:light","color.danger.400,color.danger.700"
-  semanticColor.borderAround.danger.terrace,"",--semantic-color-border-around-danger-terrace,true,"{color.danger.200}","theme:dark,theme:light","color.danger.200,color.danger.700"
+  semanticColor.borderAround.danger.terrace,"",--semantic-color-border-around-danger-terrace,true,"{color.danger.950}","theme:dark,theme:light","color.danger.50,color.danger.950"
   semanticColor.borderAround.gray.aurora,"",--semantic-color-border-around-gray-aurora,true,"{color.gray.900}","theme:dark,theme:light","color.gray.300,color.gray.900"
   semanticColor.borderAround.gray.path,"",--semantic-color-border-around-gray-path,true,"{color.gray.300}","theme:dark,theme:light","color.gray.300,color.gray.500"
   semanticColor.borderAround.gray.summit,"",--semantic-color-border-around-gray-summit,true,"{color.gray.700}","theme:dark,theme:light","color.gray.400,color.gray.700"
-  semanticColor.borderAround.gray.terrace,"",--semantic-color-border-around-gray-terrace,true,"{color.gray.200}","theme:dark,theme:light","color.gray.200,color.gray.700"
+  semanticColor.borderAround.gray.terrace,"",--semantic-color-border-around-gray-terrace,true,"{color.gray.950}","theme:dark,theme:light","color.gray.50,color.gray.950"
   semanticColor.borderAround.ground,"",--semantic-color-border-around-ground,true,"{color.gray.100}","theme:dark,theme:light","color.gray.100,color.gray.900"
   semanticColor.borderAround.information.aurora,"",--semantic-color-border-around-information-aurora,true,"{color.information.900}","theme:dark,theme:light","color.information.300,color.information.900"
   semanticColor.borderAround.information.summit,"",--semantic-color-border-around-information-summit,true,"{color.information.700}","theme:dark,theme:light","color.information.400,color.information.700"
-  semanticColor.borderAround.information.terrace,"",--semantic-color-border-around-information-terrace,true,"{color.information.200}","theme:dark,theme:light","color.information.200,color.information.700"
+  semanticColor.borderAround.information.terrace,"",--semantic-color-border-around-information-terrace,true,"{color.information.950}","theme:dark,theme:light","color.information.50,color.information.950"
   semanticColor.borderAround.success.aurora,"",--semantic-color-border-around-success-aurora,true,"{color.success.900}","theme:dark,theme:light","color.success.300,color.success.900"
   semanticColor.borderAround.success.summit,"",--semantic-color-border-around-success-summit,true,"{color.success.700}","theme:dark,theme:light","color.success.400,color.success.700"
-  semanticColor.borderAround.success.terrace,"",--semantic-color-border-around-success-terrace,true,"{color.success.200}","theme:dark,theme:light","color.success.200,color.success.700"
+  semanticColor.borderAround.success.terrace,"",--semantic-color-border-around-success-terrace,true,"{color.success.950}","theme:dark,theme:light","color.success.50,color.success.950"
   semanticColor.dividerOn.accent.aurora,"",--semantic-color-divider-on-accent-aurora,true,"{color.accent.100}","theme:dark,theme:light",color.accent.100
   semanticColor.dividerOn.accent.summit,"",--semantic-color-divider-on-accent-summit,true,"{color.accent.50}","theme:dark,theme:light",color.accent.50
   semanticColor.dividerOn.accent.terrace,"",--semantic-color-divider-on-accent-terrace,true,"{color.accent.300}","theme:dark,theme:light","color.accent.300,color.accent.600"
