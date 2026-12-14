@@ -121,13 +121,15 @@ export class ToDoListItem extends LitElement {
 				<div class="labels">
 					<p class=${classMap({ title: true, 'title--done': this.isDone })}>${this.heading}</p>
 					<div class="category-row">
-						${this.icon
-							? html`<gv-icon
-									class="category-icon"
-									name=${this.icon}
-									?is-filled=${!this.isDone}
-								></gv-icon>`
-							: nothing}
+						${
+							this.icon
+								? html`<gv-icon
+										class="category-icon"
+										name=${this.icon}
+										?is-filled=${!this.isDone}
+									></gv-icon>`
+								: nothing
+						}
 						<p class=${classMap({ category: true, 'category--done': this.isDone })}>
 							${this.category}
 						</p>

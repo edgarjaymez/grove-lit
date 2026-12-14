@@ -122,9 +122,11 @@ export class MenuItem extends LitElement {
 				hreflang=${ifDefined(linkAttribute(this.href, this.hreflang))}
 				aria-current=${this.isActive ? 'page' : nothing}
 			>
-				${this.icon
-					? html`<gv-icon name=${this.icon} fill-in-hover aria-hidden="true"></gv-icon>`
-					: nothing}
+				${
+					this.icon
+						? html`<gv-icon name=${this.icon} fill-in-hover aria-hidden="true"></gv-icon>`
+						: nothing
+				}
 				<span class="label"><slot></slot>${this._slots.has() ? nothing : this.label}</span>
 			</a>
 		`;

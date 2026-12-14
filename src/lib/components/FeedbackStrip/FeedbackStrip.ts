@@ -132,11 +132,13 @@ export class FeedbackStrip extends LitElement {
 					<gv-icon name=${TYPES[t].icon} is-filled aria-hidden="true"></gv-icon>
 					<p class="heading"><slot name="heading"></slot>${heading}</p>
 				</div>
-				${this.message || this._slots.has('message')
-					? html`<div class="body">
-							<p class="message"><slot name="message"></slot>${message}</p>
-						</div>`
-					: nothing}
+				${
+					this.message || this._slots.has('message')
+						? html`<div class="body">
+								<p class="message"><slot name="message"></slot>${message}</p>
+							</div>`
+						: nothing
+				}
 			</div>
 		`;
 	}

@@ -137,17 +137,19 @@ export class Checkbox extends LitElement {
 				@click=${this._toggle}
 			>
 				<span class=${classMap({ box: true, xl: this.responsive === 'xl' })} aria-hidden="true">
-					${this.checked
-						? html`<svg class="check" viewBox="0 0 12 8.862" fill="none">
-								<path
-									d="M1.5 4.431L4.5 7.431L10.5 1.431"
-									stroke="currentColor"
-									stroke-width="1.5"
-									stroke-linecap="round"
-									stroke-linejoin="round"
-								/>
-							</svg>`
-						: nothing}
+					${
+						this.checked
+							? html`<svg class="check" viewBox="0 0 12 8.862" fill="none">
+									<path
+										d="M1.5 4.431L4.5 7.431L10.5 1.431"
+										stroke="currentColor"
+										stroke-width="1.5"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+									/>
+								</svg>`
+							: nothing
+					}
 				</span>
 				${this._slots.has() ? html`<span class="label"><slot></slot></span>` : nothing}
 			</button>
