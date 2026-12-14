@@ -8,13 +8,7 @@ import { focusRing } from '../../styles/focus-ring.js';
 import { visuallyHidden } from '../../styles/visually-hidden.js';
 
 export type ColorFamily =
-	| 'brand'
-	| 'accent'
-	| 'gray'
-	| 'information'
-	| 'danger'
-	| 'success'
-	| 'base';
+	'brand' | 'accent' | 'gray' | 'information' | 'danger' | 'success' | 'base';
 export type ColorShade =
 	| '50'
 	| '100'
