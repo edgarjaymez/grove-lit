@@ -5,7 +5,7 @@ import './IconButton.js';
 interface Args {
 	icon: string;
 	variant: 'filled' | 'tonal' | 'outlined' | 'ghost';
-	color: 'accent' | 'gray';
+	color: 'accent' | 'gray' | 'danger';
 	size: 'lg' | 'md' | 'sm';
 	disabled: boolean;
 	ariaLabel: string;
@@ -30,7 +30,7 @@ const meta: Meta<Args> = {
 	`,
 	argTypes: {
 		variant: { control: 'select', options: ['filled', 'tonal', 'outlined', 'ghost'] },
-		color: { control: 'select', options: ['accent', 'gray'] },
+		color: { control: 'select', options: ['accent', 'gray', 'danger'] },
 		size: { control: 'select', options: ['lg', 'md', 'sm'] },
 		disabled: { control: 'boolean' },
 		icon: { control: 'text' }
@@ -53,6 +53,7 @@ export const Tonal: Story = { args: { variant: 'tonal' } };
 export const Outlined: Story = { args: { variant: 'outlined' } };
 export const Ghost: Story = { args: { variant: 'ghost' } };
 export const Gray: Story = { args: { color: 'gray' } };
+export const Danger: Story = { args: { color: 'danger' } };
 export const Medium: Story = { args: { size: 'md' } };
 export const Small: Story = { args: { size: 'sm' } };
 export const Disabled: Story = { args: { disabled: true } };

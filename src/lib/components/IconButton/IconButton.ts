@@ -6,7 +6,7 @@ import { componentReset } from '../../styles/component-reset.js';
 import { focusRing } from '../../styles/focus-ring.js';
 
 type IconButtonVariant = 'filled' | 'tonal' | 'outlined' | 'ghost';
-type IconButtonColor = 'accent' | 'gray';
+type IconButtonColor = 'accent' | 'gray' | 'danger';
 type IconButtonSize = 'lg' | 'md' | 'sm';
 
 @customElement('gv-icon-button')
@@ -59,7 +59,22 @@ export class IconButton extends LitElement {
 				letter-spacing: var(--typography-single-line-label-base-letter-spacing);
 			}
 
-			/* Outlined: compensate all-side padding for border to preserve dimensions */
+			/* Icon box: a fixed square per size (Figma 24/20/16) with the 1em glyph centred inside it */
+			.icon-btn--lg gv-icon {
+				inline-size: var(--soft-grid-24);
+				block-size: var(--soft-grid-24);
+			}
+			.icon-btn--md gv-icon {
+				inline-size: var(--soft-grid-20);
+				block-size: var(--soft-grid-20);
+			}
+			.icon-btn--sm gv-icon {
+				inline-size: var(--soft-grid-16);
+				block-size: var(--soft-grid-16);
+			}
+
+			/* Outlined: the border sits inside the Figma box (an inside stroke), so every padding gives
+			 * back the border width to keep outlined the same size as the other variants. */
 			.icon-btn--outlined.icon-btn--lg {
 				padding: calc(var(--soft-grid-12) - var(--border-width-base));
 			}
@@ -70,7 +85,7 @@ export class IconButton extends LitElement {
 				padding: calc(var(--soft-grid-4) - var(--border-width-base));
 			}
 
-			/* ---- Filled ---- */
+			/* ---- Filled: Summit surface with its drop shadow ---- */
 			.icon-btn--filled.icon-btn--accent {
 				background: var(--semantic-color-surface-accent-summit);
 				color: var(--semantic-color-text-on-accent-summit-base);
@@ -101,11 +116,26 @@ export class IconButton extends LitElement {
 				--_drop: 0 0 #0000;
 			}
 
-			/* ---- Tonal ---- */
+			.icon-btn--filled.icon-btn--danger {
+				background: var(--semantic-color-surface-danger-summit);
+				color: var(--semantic-color-text-on-danger-summit-base);
+				--_drop: var(--drop-shadow-under-danger-summit);
+			}
+			.icon-btn--filled.icon-btn--danger:not(:disabled):hover {
+				background: var(--semantic-color-surface-danger-aurora);
+				color: var(--semantic-color-text-on-danger-aurora-base);
+			}
+			.icon-btn--filled.icon-btn--danger:not(:disabled):active {
+				background: var(--semantic-color-surface-danger-aurora);
+				color: var(--semantic-color-text-on-danger-aurora-base);
+				--_drop: 0 0 #0000;
+			}
+
+			/* ---- Tonal: Terrace surface with its drop shadow ---- */
 			.icon-btn--tonal.icon-btn--accent {
 				background: var(--semantic-color-surface-accent-terrace);
 				color: var(--semantic-color-text-on-accent-terrace-base);
-				--_drop: var(--drop-shadow-under-accent-summit);
+				--_drop: var(--drop-shadow-under-accent-terrace);
 			}
 			.icon-btn--tonal.icon-btn--accent:not(:disabled):hover {
 				background: var(--semantic-color-surface-accent-aurora);
@@ -120,7 +150,7 @@ export class IconButton extends LitElement {
 			.icon-btn--tonal.icon-btn--gray {
 				background: var(--semantic-color-surface-gray-terrace);
 				color: var(--semantic-color-text-on-gray-terrace-base);
-				--_drop: var(--drop-shadow-under-gray-summit);
+				--_drop: var(--drop-shadow-under-gray-terrace);
 			}
 			.icon-btn--tonal.icon-btn--gray:not(:disabled):hover {
 				background: var(--semantic-color-surface-gray-aurora);
@@ -132,44 +162,77 @@ export class IconButton extends LitElement {
 				--_drop: 0 0 #0000;
 			}
 
-			/* ---- Outlined ---- */
+			.icon-btn--tonal.icon-btn--danger {
+				background: var(--semantic-color-surface-danger-terrace);
+				color: var(--semantic-color-text-on-danger-terrace-base);
+				--_drop: var(--drop-shadow-under-danger-terrace);
+			}
+			.icon-btn--tonal.icon-btn--danger:not(:disabled):hover {
+				background: var(--semantic-color-surface-danger-aurora);
+				color: var(--semantic-color-text-on-danger-aurora-base);
+			}
+			.icon-btn--tonal.icon-btn--danger:not(:disabled):active {
+				background: var(--semantic-color-surface-danger-aurora);
+				color: var(--semantic-color-text-on-danger-aurora-base);
+				--_drop: 0 0 #0000;
+			}
+
+			/* ---- Outlined: a hidden Terrace, framed by the border-around it ---- */
 			.icon-btn--outlined.icon-btn--accent {
 				background: transparent;
-				border-color: var(--semantic-color-border-around-accent-aurora);
+				border-color: var(--semantic-color-border-around-accent-terrace);
 				color: var(--semantic-color-text-on-accent-terrace-base);
 			}
 			.icon-btn--outlined.icon-btn--accent:not(:disabled):hover {
 				background: var(--semantic-color-surface-accent-aurora);
 				color: var(--semantic-color-text-on-accent-aurora-base);
-				border-color: transparent;
-				--_drop: var(--drop-shadow-under-accent-summit);
+				border-color: var(--semantic-color-border-around-accent-aurora);
+				--_drop: var(--drop-shadow-under-accent-terrace);
 			}
 			.icon-btn--outlined.icon-btn--accent:not(:disabled):active {
 				background: var(--semantic-color-surface-accent-aurora);
 				color: var(--semantic-color-text-on-accent-aurora-base);
-				border-color: transparent;
+				border-color: var(--semantic-color-border-around-accent-aurora);
 				--_drop: 0 0 #0000;
 			}
 
 			.icon-btn--outlined.icon-btn--gray {
 				background: transparent;
-				border-color: var(--semantic-color-border-around-gray-aurora);
+				border-color: var(--semantic-color-border-around-gray-terrace);
 				color: var(--semantic-color-text-on-gray-terrace-base);
 			}
 			.icon-btn--outlined.icon-btn--gray:not(:disabled):hover {
 				background: var(--semantic-color-surface-gray-aurora);
 				color: var(--semantic-color-text-on-gray-aurora-base);
-				border-color: transparent;
-				--_drop: var(--drop-shadow-under-gray-summit);
+				border-color: var(--semantic-color-border-around-gray-aurora);
+				--_drop: var(--drop-shadow-under-gray-terrace);
 			}
 			.icon-btn--outlined.icon-btn--gray:not(:disabled):active {
 				background: var(--semantic-color-surface-gray-aurora);
 				color: var(--semantic-color-text-on-gray-aurora-base);
-				border-color: transparent;
+				border-color: var(--semantic-color-border-around-gray-aurora);
 				--_drop: 0 0 #0000;
 			}
 
-			/* ---- Ghost ---- */
+			.icon-btn--outlined.icon-btn--danger {
+				background: transparent;
+				border-color: var(--semantic-color-border-around-danger-terrace);
+				color: var(--semantic-color-text-on-danger-terrace-base);
+			}
+			.icon-btn--outlined.icon-btn--danger:not(:disabled):hover {
+				background: var(--semantic-color-surface-danger-aurora);
+				color: var(--semantic-color-text-on-danger-aurora-base);
+				border-color: var(--semantic-color-border-around-danger-aurora);
+				--_drop: var(--drop-shadow-under-danger-terrace);
+			}
+			.icon-btn--outlined.icon-btn--danger:not(:disabled):active {
+				background: var(--semantic-color-surface-danger-aurora);
+				color: var(--semantic-color-text-on-danger-aurora-base);
+				border-color: var(--semantic-color-border-around-danger-aurora);
+				--_drop: 0 0 #0000;
+			}
+
+			/* ---- Ghost: a hidden Terrace, without a border ---- */
 			.icon-btn--ghost.icon-btn--accent {
 				background: transparent;
 				color: var(--semantic-color-text-on-accent-terrace-base);
@@ -177,7 +240,7 @@ export class IconButton extends LitElement {
 			.icon-btn--ghost.icon-btn--accent:not(:disabled):hover {
 				background: var(--semantic-color-surface-accent-aurora);
 				color: var(--semantic-color-text-on-accent-aurora-base);
-				--_drop: var(--drop-shadow-under-accent-summit);
+				--_drop: var(--drop-shadow-under-accent-terrace);
 			}
 			.icon-btn--ghost.icon-btn--accent:not(:disabled):active {
 				background: var(--semantic-color-surface-accent-aurora);
@@ -192,7 +255,7 @@ export class IconButton extends LitElement {
 			.icon-btn--ghost.icon-btn--gray:not(:disabled):hover {
 				background: var(--semantic-color-surface-gray-aurora);
 				color: var(--semantic-color-text-on-gray-aurora-base);
-				--_drop: var(--drop-shadow-under-gray-summit);
+				--_drop: var(--drop-shadow-under-gray-terrace);
 			}
 			.icon-btn--ghost.icon-btn--gray:not(:disabled):active {
 				background: var(--semantic-color-surface-gray-aurora);
@@ -200,15 +263,37 @@ export class IconButton extends LitElement {
 				--_drop: 0 0 #0000;
 			}
 
-			/* ---- Icon fill on hover (cross-shadow via inheriting custom properties) ---- */
-			.icon-btn:not(:disabled):hover gv-icon {
+			.icon-btn--ghost.icon-btn--danger {
+				background: transparent;
+				color: var(--semantic-color-text-on-danger-terrace-base);
+			}
+			.icon-btn--ghost.icon-btn--danger:not(:disabled):hover {
+				background: var(--semantic-color-surface-danger-aurora);
+				color: var(--semantic-color-text-on-danger-aurora-base);
+				--_drop: var(--drop-shadow-under-danger-terrace);
+			}
+			.icon-btn--ghost.icon-btn--danger:not(:disabled):active {
+				background: var(--semantic-color-surface-danger-aurora);
+				color: var(--semantic-color-text-on-danger-aurora-base);
+				--_drop: 0 0 #0000;
+			}
+
+			/* ---- Filled icon on hover and press (cross-shadow via inheriting custom properties) ---- */
+			.icon-btn:not(:disabled):hover gv-icon,
+			.icon-btn:not(:disabled):active gv-icon {
 				--gv-icon-regular-display: none;
 				--gv-icon-fill-display: inline-flex;
 			}
 
-			/* ---- Disabled ---- */
+			/* ---- Disabled: the resting look at half opacity, without a drop shadow ---- */
 			.icon-btn:disabled {
 				opacity: 0.5;
+				--_drop: 0 0 #0000;
+			}
+			/* gv-icon fills itself on its own :hover; from this outer scope the regular weight wins. */
+			.icon-btn:disabled gv-icon {
+				--gv-icon-regular-display: inline-flex;
+				--gv-icon-fill-display: none;
 			}
 			.icon-btn:disabled:hover {
 				cursor: not-allowed;

@@ -7,9 +7,9 @@ export const IconButtonMetadata = {
 		description: 'Icon-only button for triggering actions where a text label is not needed',
 		type: 'interactive',
 		path: 'src/lib/components/IconButton/IconButton.ts',
-		version: '1.1.0',
+		version: '1.2.0',
 		created: '2026/03/07',
-		modified: '2026/09/28'
+		modified: '2026/12/13'
 	},
 	phosphor: {
 		prop: 'icon',
@@ -44,6 +44,12 @@ export const IconButtonMetadata = {
 				name: 'primary-icon-cta',
 				description: 'Prominent icon action where color draws attention',
 				composition: `<gv-icon-button icon="tree" size="lg" variant="filled" color="accent" aria-label="Add item"></gv-icon-button>`
+			},
+			{
+				name: 'destructive-action',
+				description:
+					'Deletes, removes or revokes something in place, such as a row or card utility action',
+				composition: `<gv-icon-button icon="trash" size="md" variant="ghost" color="danger" aria-label="Delete item"></gv-icon-button>`
 			}
 		],
 
@@ -68,6 +74,12 @@ export const IconButtonMetadata = {
 				scenario: 'Multiple filled IconButtons competing in the same section',
 				reason: 'Creates visual hierarchy confusion — filled is the highest prominence style',
 				alternative: 'Use one filled for the primary action; use ghost or outlined for others'
+			},
+			{
+				scenario: 'Using the danger color for emphasis on a non-destructive action',
+				reason:
+					'Danger signals an irreversible consequence; using it for emphasis dilutes the warning',
+				alternative: 'Use accent for emphasis; reserve danger for delete, remove or revoke actions'
 			}
 		]
 	},
@@ -84,11 +96,13 @@ export const IconButtonMetadata = {
 
 		interactions: {
 			click: 'Triggers onclick handler',
-			hover: 'Icon switches from DEFAULT to :hover state',
-			active: 'Background stays at aurora level; drop shadow removed',
+			hover:
+				'Background transitions to the aurora surface and the icon switches to its filled variant. Filled keeps its summit drop shadow and tonal its terrace one; outlined and ghost gain the terrace drop shadow, and outlined takes the aurora border',
+			active: 'Background stays at the aurora surface with the filled icon; drop shadow removed',
 			focus:
 				"Grove focus ring on :focus-visible: the surrounding surface's --gv-focus-ring, else the Ground ring; a system-colour outline under forced colours",
-			disabled: '50% opacity; cursor changes to not-allowed; pointer events blocked'
+			disabled:
+				'Resting appearance at 50% opacity without a drop shadow; the icon stays regular; cursor changes to not-allowed; pointer events blocked'
 		}
 	},
 
@@ -101,18 +115,20 @@ export const IconButtonMetadata = {
 				tonal:
 					'Medium prominence using a terrace surface. Secondary action that still needs presence.',
 				outlined:
-					'Low prominence with a border and transparent fill. Alternative or cancel-adjacent actions.',
+					'Low prominence: a hidden terrace surface framed by its terrace border-around. Alternative or cancel-adjacent actions.',
 				ghost:
-					'Minimal visual weight — no border or fill until interaction. Toolbar or in-context utility actions.'
+					'Minimal visual weight: a hidden terrace surface with no border until interaction. Toolbar or in-context utility actions.'
 			}
 		},
 		color: {
-			options: ['accent', 'gray'],
+			options: ['accent', 'gray', 'danger'],
 			default: 'accent',
 			purpose: {
 				accent:
 					'Primary brand emphasis. Default when the action is the main thing a user should do.',
-				gray: 'Neutral emphasis. Use when the action is utility or should not compete with an accent action nearby.'
+				gray: 'Neutral emphasis. Use when the action is utility or should not compete with an accent action nearby.',
+				danger:
+					'Destructive or irreversible actions (delete, remove, revoke). Pair with a gray cancel action; never use for emphasis alone.'
 			}
 		},
 		size: {
@@ -143,8 +159,18 @@ export const IconButtonMetadata = {
 
 	aiHints: {
 		priority: 'high',
-		keywords: ['icon button', 'icon-only', 'toolbar', 'close', 'action', 'compact', 'utility'],
+		keywords: [
+			'icon button',
+			'icon-only',
+			'toolbar',
+			'close',
+			'action',
+			'compact',
+			'utility',
+			'destructive',
+			'delete'
+		],
 		context:
-			'Use when an action is well-understood from its icon alone and a text label would clutter the UI. Always pair with aria-label.'
+			'Use when an action is well-understood from its icon alone and a text label would clutter the UI. Always pair with aria-label. Use the danger color only for destructive actions.'
 	}
 } satisfies ComponentMetadata;

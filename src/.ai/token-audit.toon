@@ -1,4 +1,4 @@
-generated: "2026-12-14T00:41:24.301054+00:00"
+generated: "2026-12-14T01:04:01.263242+00:00"
 definitions:
   orphanTokens: "declared in CSS, referenced nowhere (components or CSS) — dead, or a consumer-facing API token"
   undefinedRefsFromComponents: a component uses var(--x) that is neither a compiled CSS token nor a component-local var — likely a typo or stale build (actionable)
