@@ -1,5 +1,5 @@
-generated: "2026-12-14T01:04:01.263242+00:00"
-tokenUsage[136]{token,usedBy,count}:
+generated: "2026-12-20T01:18:31.358544+00:00"
+tokenUsage[138]{token,usedBy,count}:
   --border-radius-8xl,"Button,IconButton",2
   --border-radius-base,Tooltip,1
   --border-radius-lg,ToDoCategoryToggler,1
@@ -39,9 +39,10 @@ tokenUsage[136]{token,usedBy,count}:
   --semantic-color-border-around-accent-terrace,"Button,IconButton",2
   --semantic-color-border-around-brand-aurora,"Checkbox,TextInput",2
   --semantic-color-border-around-brand-summit,"Checkbox,TextInput",2
+  --semantic-color-border-around-brand-terrace,TextInput,1
   --semantic-color-border-around-danger-aurora,"Button,IconButton,TextInput",3
   --semantic-color-border-around-danger-summit,"FeedbackStrip,TextInput",2
-  --semantic-color-border-around-danger-terrace,"Button,IconButton",2
+  --semantic-color-border-around-danger-terrace,"Button,IconButton,TextInput",3
   --semantic-color-border-around-gray-aurora,"Button,Checkbox,IconButton,TextInput",4
   --semantic-color-border-around-gray-summit,"Checkbox,TextInput",2
   --semantic-color-border-around-gray-terrace,"Button,IconButton,TextInput",3
@@ -54,8 +55,8 @@ tokenUsage[136]{token,usedBy,count}:
   --semantic-color-surface-brand-path,Title,1
   --semantic-color-surface-brand-summit,"Checkbox,TextInput,Title,ToDoCategoryToggler",4
   --semantic-color-surface-brand-terrace,"TextInput,Title,ToDoCategoryToggler",3
-  --semantic-color-surface-danger-aurora,"Button,IconButton,Title",3
-  --semantic-color-surface-danger-summit,"Button,FeedbackStrip,IconButton,Title",4
+  --semantic-color-surface-danger-aurora,"Button,IconButton,TextInput,Title",4
+  --semantic-color-surface-danger-summit,"Button,FeedbackStrip,IconButton,TextInput,Title",5
   --semantic-color-surface-danger-terrace,"Button,IconButton,TextInput,Title",4
   --semantic-color-surface-gray-aurora,"Button,IconButton,TextInput,Title",4
   --semantic-color-surface-gray-path,Title,1
@@ -81,9 +82,10 @@ tokenUsage[136]{token,usedBy,count}:
   --semantic-color-text-on-brand-terrace-base,"MenuItem,TextInput,Title,ToDoCategoryToggler",4
   --semantic-color-text-on-brand-terrace-emphasis,MenuItem,1
   --semantic-color-text-on-brand-terrace-subtle,"MenuItem,TextInput,ToDoCategoryToggler",3
-  --semantic-color-text-on-danger-aurora-base,"Button,IconButton,Title",3
-  --semantic-color-text-on-danger-summit-base,"Button,FeedbackStrip,IconButton,Title",4
-  --semantic-color-text-on-danger-summit-subtle,FeedbackStrip,1
+  --semantic-color-text-on-danger-aurora-base,"Button,IconButton,TextInput,Title",4
+  --semantic-color-text-on-danger-aurora-subtle,TextInput,1
+  --semantic-color-text-on-danger-summit-base,"Button,FeedbackStrip,IconButton,TextInput,Title",5
+  --semantic-color-text-on-danger-summit-subtle,"FeedbackStrip,TextInput",2
   --semantic-color-text-on-danger-terrace-base,"Button,IconButton,TextInput,Title",4
   --semantic-color-text-on-danger-terrace-subtle,TextInput,1
   --semantic-color-text-on-gray-aurora-base,"Button,IconButton,TextInput,Title",4
