@@ -1082,21 +1082,21 @@ At night the grove keeps its shape: the same tracks, depths, text roles and comp
 
 `X` is the track. ★ marks a value that changed in light mode too.
 
-| Role                                                            | Light                                                     | Dark                                                      |
-| --------------------------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------- |
-| `surface/ground`                                                | `base/light` (Parchment)                                  | `base/night` (Nightwood)                                  |
-| `surface/X/{terrace, path, summit, aurora}`                     | `100` / `200` / `500` / `700`                             | `900` / `700` / `500` / `600`                             |
-| `text-on/ground/{base, subtle, emphasis}`                       | `base/dark` / `gray/700` / `brand/500`                    | `gray/50` / `gray/200` / `brand/100`                      |
-| `text-on/ground/{unvisited-link, visited-link}`                 | `accent/500` / `information/500`                          | `accent/100` / `information/100`                          |
-| `text-on/X/{terrace, path}/{base, subtle}`                      | `X/950` / `X/800` (Path: `X/900`)                         | `X/50` / `X/100`                                          |
-| `text-on/X/terrace/emphasis`                                    | `base/dark`                                               | `base/light`                                              |
-| `text-on/X/{terrace, path}/{unvisited-link, visited-link}` ¹    | `accent/800` / `information/800` (Path: `900`–`950`)      | `accent/100` / `information/100`                          |
-| ★ `text-on/X/{summit, aurora}/{base, subtle}`                   | `base/light` / `X/50` (was `X/50` / `X/100`)              | `base/light` / `X/50`                                     |
-| `icon-on/…/{role}`                                              | the matching `text-on` value                              | the matching `text-on` value                              |
-| `border-around/{ground, X/terrace, X/path, X/summit, X/aurora}` | `gray/100` / `200` / `300` / `700` / `900`                | `gray/900` / `700` / `500` / `400` / `300`                |
-| `divider-on/{ground, X/terrace, X/path, X/summit, X/aurora}`    | `gray/200` / `300` / `400` / `50` / `100`                 | `gray/700` / `600` / `400` / `50` / `100`                 |
-| `selected-text-on/{ground, X/terrace, X/path, X/summit}` ² ³    | `accent/100` / `accent/500` / `accent/100` / `accent/100` | `accent/800` / `accent/700` / `accent/700` / `accent/800` |
-| `ring-on` colour — Ground and Terrace / Path / Summit ²         | `accent/500` / `accent/500` / `accent/100`                | `accent/300` / `accent/200` / `accent/100`                |
+| Role                                                              | Light                                                                    | Dark                                                      |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------ | --------------------------------------------------------- |
+| `surface/ground`                                                  | `base/light` (Parchment)                                                 | `base/night` (Nightwood)                                  |
+| `surface/X/{terrace, path, summit, aurora}`                       | `100` / `200` / `500` / `700`                                            | `900` / `700` / `500` / `600`                             |
+| `text-on/ground/{base, subtle, emphasis}`                         | `base/dark` / `gray/700` / `brand/500`                                   | `gray/50` / `gray/200` / `brand/100`                      |
+| `text-on/ground/{unvisited-link, visited-link}`                   | `accent/500` / `information/500`                                         | `accent/100` / `information/100`                          |
+| `text-on/X/{terrace, path}/{base, subtle}`                        | `X/950` / `X/800` (Path: `X/900`)                                        | `X/50` / `X/100`                                          |
+| `text-on/X/terrace/emphasis`                                      | `base/dark`                                                              | `base/light`                                              |
+| `text-on/X/{terrace, path}/{unvisited-link, visited-link}` ¹      | `accent/800` / `information/800` (Path: `900`–`950`)                     | `accent/100` / `information/100`                          |
+| ★ `text-on/X/{summit, aurora}/{base, subtle}`                     | `base/light` / `X/50` (was `X/50` / `X/100`)                             | `base/light` / `X/50`                                     |
+| `icon-on/…/{role}`                                                | the matching `text-on` value                                             | the matching `text-on` value                              |
+| ★ `border-around/{ground, X/terrace, X/path, X/summit, X/aurora}` | `gray/100` / `X/950` / `X/300` / `X/700` / `X/900` (terrace was `X/200`) | `gray/900` / `X/50` / `X/500` / `X/400` / `X/300`         |
+| `divider-on/{ground, X/terrace, X/path, X/summit, X/aurora}`      | `gray/200` / `300` / `400` / `50` / `100`                                | `gray/700` / `600` / `400` / `50` / `100`                 |
+| `selected-text-on/{ground, X/terrace, X/path, X/summit}` ² ³      | `accent/100` / `accent/500` / `accent/100` / `accent/100`                | `accent/800` / `accent/700` / `accent/700` / `accent/800` |
+| `ring-on` colour — Ground and Terrace / Path / Summit ²           | `accent/500` / `accent/500` / `accent/100`                               | `accent/300` / `accent/200` / `accent/100`                |
 
 ¹ Where a track is itself a link colour, that link borrows brand instead: the accent track's unvisited link and the information track's visited link (`brand/800` by day, `brand/100` at night).
 ² The accent track uses `brand` in place of `accent`.
@@ -1132,7 +1132,7 @@ A green run covers only what axe can detect. It is not a conformance claim.
 
 - **Large display type.** APCA suggests Lc 90 as a maximum for very large, bold text and large areas of colour — one more reason Ground text at night is Chalk, not Parchment.
 - **Links in running text** are not distinct enough from body text to rely on colour alone (WCAG 1.4.1; technique G183 needs 3:1 against the surrounding text). Underline them.
-- **Input boundaries.** A text input's resting underline uses `border-around/{track}/summit`, which holds 3:1 against both the fill and Ground in both themes. `border-around/{track}/terrace` stays for decorative edges.
+- **Input boundaries.** A text input's resting underline uses `border-around/{track}/terrace`, which equals the Terrace base text colour and holds well over 3:1 against both the fill and Ground in both themes.
 
 ### SVG Primitives
 
