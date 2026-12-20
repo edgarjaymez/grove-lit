@@ -1,11 +1,11 @@
 version: 1.0.0
-generated: "2026-12-14T01:04:01.263242+00:00"
+generated: "2026-12-20T01:18:31.358544+00:00"
 generatedBy: index-design-tokens
 format: toon
 summary:
   totalTokens: 449
   cssVarsDeclared: 649
-  tokensUsedByComponents: 136
+  tokensUsedByComponents: 138
   byType:
     dimension: 71
     shadow: 27
@@ -19,7 +19,7 @@ summary:
     resolver: src/lib/tokens/main.resolver.json
     css: src/lib/tokens/tokens.css
   audit:
-    orphanTokens: 246
+    orphanTokens: 244
     undefinedRefsFromComponents: 1
     componentLocalVars: 3
     undefinedRefsInCss: 0

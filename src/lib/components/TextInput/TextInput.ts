@@ -50,13 +50,14 @@ export class TextInput extends LitElement {
 					color 300ms ease-in-out;
 			}
 
-			/* Resting underlines use the summit border: the input's boundary must hold 3:1 against
-			   both its fill and Ground in both themes (WCAG 1.4.11). */
+			/* Resting underlines use the terrace border, which aliases the terrace text colour: the
+			   input's boundary must hold 3:1 against both its fill and Ground in both themes
+			   (WCAG 1.4.11), and it holds ≥ 10.99:1 on every track. */
 
 			/* ---- brand ---- */
 			.text-input--brand {
 				background: var(--semantic-color-surface-brand-terrace);
-				border-bottom-color: var(--semantic-color-border-around-brand-summit);
+				border-bottom-color: var(--semantic-color-border-around-brand-terrace);
 				color: var(--semantic-color-text-on-brand-terrace-base);
 			}
 			.text-input--brand::placeholder {
@@ -84,7 +85,7 @@ export class TextInput extends LitElement {
 			/* ---- gray ---- */
 			.text-input--gray {
 				background: var(--semantic-color-surface-ground);
-				border-bottom-color: var(--semantic-color-border-around-gray-summit);
+				border-bottom-color: var(--semantic-color-border-around-gray-terrace);
 				color: var(--semantic-color-text-on-gray-terrace-base);
 			}
 			.text-input--gray::placeholder {
@@ -109,32 +110,34 @@ export class TextInput extends LitElement {
 				color: var(--semantic-color-text-on-gray-summit-subtle);
 			}
 
-			/* ---- error (overrides color track) ----
-			   Every state re-declares fill, text and placeholder: the track's hover and focus rules
-			   have the same specificity and would otherwise repaint an errored field. */
+			/* ---- error (overrides color track with the danger track) ----
+			   Same terrace → aurora (hover) → summit (focus) steps as brand and gray. Declared after
+			   the tracks with equal specificity, so it wins in every state. */
 			.text-input--error {
 				background: var(--semantic-color-surface-danger-terrace);
-				border-bottom-color: var(--semantic-color-border-around-danger-summit);
+				border-bottom-color: var(--semantic-color-border-around-danger-terrace);
 				color: var(--semantic-color-text-on-danger-terrace-base);
 			}
 			.text-input--error::placeholder {
 				color: var(--semantic-color-text-on-danger-terrace-subtle);
 			}
 			.text-input--error:not(.text-input--disabled):hover {
-				background: var(--semantic-color-surface-danger-terrace);
+				background: var(--semantic-color-surface-danger-aurora);
 				border-bottom-color: var(--semantic-color-border-around-danger-aurora);
-				color: var(--semantic-color-text-on-danger-terrace-base);
+				color: var(--semantic-color-text-on-danger-aurora-base);
+			}
+			.text-input--error:not(.text-input--disabled):hover::placeholder {
+				color: var(--semantic-color-text-on-danger-aurora-subtle);
 			}
 			.text-input--error:not(.text-input--disabled):focus,
 			.text-input--error:not(.text-input--disabled):active {
-				background: var(--semantic-color-surface-danger-terrace);
+				background: var(--semantic-color-surface-danger-summit);
 				border-bottom-color: var(--semantic-color-border-around-danger-summit);
-				color: var(--semantic-color-text-on-danger-terrace-base);
+				color: var(--semantic-color-text-on-danger-summit-base);
 			}
-			.text-input--error:not(.text-input--disabled):hover::placeholder,
 			.text-input--error:not(.text-input--disabled):focus::placeholder,
 			.text-input--error:not(.text-input--disabled):active::placeholder {
-				color: var(--semantic-color-text-on-danger-terrace-subtle);
+				color: var(--semantic-color-text-on-danger-summit-subtle);
 			}
 
 			/* ---- disabled (static, track-agnostic; rendered as readonly + aria-disabled) ---- */
@@ -183,7 +186,7 @@ export class TextInput extends LitElement {
 				name=${ifDefined(this.name)}
 				type=${this.type}
 				aria-invalid=${ifDefined(this.error ? 'true' : undefined)}
-				aria-disabled=${this.disabled ? 'true' : nothing}
+				aria-disabled=${ifDefined(this.disabled ? 'true' : undefined)}
 				aria-label=${this.ariaLabel ?? nothing}
 				aria-describedby=${this.ariaDescribedby ?? nothing}
 				@input=${this._handleInput}
